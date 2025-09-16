@@ -19,6 +19,18 @@ from comprehensive_sec_integration import ComprehensiveSECClient
 app = Flask(__name__)
 CORS(app)
 
+# Add security headers
+@app.after_request
+def add_security_headers(response):
+    """Add security headers to all responses"""
+    response.headers['Strict-Transport-Security'] = 'max-age=31536000; includeSubDomains'
+    response.headers['Content-Security-Policy'] = "default-src 'self' 'unsafe-inline' 'unsafe-eval' https: data: blob:; img-src 'self' https: data: blob:; font-src 'self' https: data:;"
+    response.headers['X-Frame-Options'] = 'SAMEORIGIN'
+    response.headers['X-Content-Type-Options'] = 'nosniff'
+    response.headers['Referrer-Policy'] = 'strict-origin-when-cross-origin'
+    response.headers['Permissions-Policy'] = 'geolocation=(), microphone=(), camera=()'
+    return response
+
 # Register watchlist blueprint
 app.register_blueprint(watchlist_bp)
 
@@ -58,6 +70,7 @@ def serve_static(filename):
         return jsonify({'error': 'File not found'}), 404
 
 # Email-only signup API
+@app.route('/api/subscribe', methods=['POST'])
 @app.route('/api/newsletter/subscribe', methods=['POST'])
 def subscribe_newsletter():
     """Email-only newsletter subscription"""
