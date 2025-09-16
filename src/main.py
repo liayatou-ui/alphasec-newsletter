@@ -12,8 +12,18 @@ import sqlite3
 # Import real Gemini integration
 from real_gemini_integration import analyze_company_with_gemini, get_gemini_status
 
+# Import comprehensive SEC integration
+from watchlist_manager import watchlist_bp
+from comprehensive_sec_integration import ComprehensiveSECClient
+
 app = Flask(__name__)
 CORS(app)
+
+# Register watchlist blueprint
+app.register_blueprint(watchlist_bp)
+
+# Initialize SEC client
+sec_client = ComprehensiveSECClient()
 
 # Simple in-memory storage for demo
 users_db = {}
@@ -83,32 +93,32 @@ def subscribe_newsletter():
     except Exception as e:
         return jsonify({'error': f'Subscription failed: {str(e)}'}), 500
 
-# Company search API
+# Company search API using real SEC data
 @app.route('/api/companies/search')
 def search_companies():
-    """Search companies"""
+    """Search companies using real SEC database"""
     try:
-        query = request.args.get('query', '').strip().lower()
+        query = request.args.get('query', '').strip()
         limit = min(int(request.args.get('limit', 50)), 100)
         
         if not query:
             # Return popular companies if no query
-            results = companies_data[:limit]
-        else:
-            # Search companies
+            popular_tickers = ['AAPL', 'MSFT', 'GOOGL', 'AMZN', 'TSLA', 'META', 'NVDA', 'JPM', 'JNJ', 'V']
             results = []
-            for company in companies_data:
-                if (query in company['ticker'].lower() or 
-                    query in company['title'].lower()):
-                    results.append(company)
-                    if len(results) >= limit:
-                        break
+            for ticker in popular_tickers[:limit]:
+                companies = sec_client.search_companies(ticker, limit=1)
+                if companies:
+                    results.extend(companies)
+        else:
+            # Search using real SEC data
+            results = sec_client.search_companies(query, limit=limit)
         
         return jsonify({
             'success': True,
             'query': query,
             'results': results,
-            'total_found': len(results)
+            'total_found': len(results),
+            'data_source': 'SEC EDGAR Database'
         })
         
     except Exception as e:
