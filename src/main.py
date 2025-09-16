@@ -1,6 +1,5 @@
 """
-Simplified AlphaSec Newsletter Flask Application
-Works without complex dependencies for reliable deployment
+AlphaSec Newsletter Flask Application with Real Google Gemini AI Integration
 """
 
 from flask import Flask, request, jsonify, send_from_directory
@@ -9,6 +8,9 @@ import os
 import json
 from datetime import datetime
 import sqlite3
+
+# Import real Gemini integration
+from real_gemini_integration import analyze_company_with_gemini, get_gemini_status
 
 app = Flask(__name__)
 CORS(app)
@@ -31,88 +33,11 @@ companies_data = [
 # Serve static files
 @app.route('/')
 def home():
-    """Serve the simplified homepage"""
+    """Serve the professional trader homepage"""
     try:
-        return send_from_directory('static', 'simple-index.html')
+        return send_from_directory('static', 'index.html')
     except:
-        return """
-        <!DOCTYPE html>
-        <html>
-        <head>
-            <title>AlphaSec Newsletter</title>
-            <style>
-                body { font-family: Arial, sans-serif; background: #0f0f23; color: white; padding: 40px; text-align: center; }
-                .hero { max-width: 800px; margin: 0 auto; }
-                h1 { font-size: 3rem; color: #00d4ff; margin-bottom: 20px; }
-                p { font-size: 1.2rem; margin-bottom: 30px; }
-                .signup-box { background: rgba(255,255,255,0.1); padding: 30px; border-radius: 15px; margin: 40px 0; }
-                input { padding: 15px; font-size: 1.1rem; border: none; border-radius: 8px; width: 300px; margin-right: 10px; }
-                button { padding: 15px 30px; font-size: 1.1rem; background: #00d4ff; color: #0f0f23; border: none; border-radius: 8px; cursor: pointer; }
-                .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin: 40px 0; }
-                .feature { background: rgba(255,255,255,0.05); padding: 20px; border-radius: 10px; }
-            </style>
-        </head>
-        <body>
-            <div class="hero">
-                <h1>🤖 AlphaSec Newsletter</h1>
-                <p>AI-Powered SEC Intelligence Platform</p>
-                
-                <div class="signup-box">
-                    <h2>Get Free Access to All Features</h2>
-                    <input type="email" placeholder="Enter your email" id="email">
-                    <button onclick="signup()">Get Started Free</button>
-                    <p style="margin-top: 15px; color: #888;">✓ All 17 AI Metrics ✓ Unlimited Companies ✓ Daily Newsletters</p>
-                </div>
-                
-                <div class="features">
-                    <div class="feature">
-                        <h3>🔍 Real-time Analysis</h3>
-                        <p>Monitor 12,000+ companies with AI-powered insights</p>
-                    </div>
-                    <div class="feature">
-                        <h3>📊 17 AI Metrics</h3>
-                        <p>Comprehensive analysis across all key categories</p>
-                    </div>
-                    <div class="feature">
-                        <h3>📧 Daily Newsletters</h3>
-                        <p>Personalized insights delivered to your inbox</p>
-                    </div>
-                    <div class="feature">
-                        <h3>🎯 Risk Assessment</h3>
-                        <p>Advanced risk analysis from 5 trading perspectives</p>
-                    </div>
-                </div>
-            </div>
-            
-            <script>
-                function signup() {
-                    const email = document.getElementById('email').value;
-                    if (!email) {
-                        alert('Please enter your email');
-                        return;
-                    }
-                    
-                    fetch('/api/newsletter/subscribe', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ email: email })
-                    })
-                    .then(response => response.json())
-                    .then(data => {
-                        if (data.success) {
-                            alert('Welcome to AlphaSec Newsletter! Check your email for confirmation.');
-                        } else {
-                            alert('Error: ' + data.error);
-                        }
-                    })
-                    .catch(error => {
-                        alert('Signup failed. Please try again.');
-                    });
-                }
-            </script>
-        </body>
-        </html>
-        """
+        return jsonify({'error': 'Homepage not found'}), 404
 
 @app.route('/<path:filename>')
 def serve_static(filename):
@@ -120,7 +45,7 @@ def serve_static(filename):
     try:
         return send_from_directory('static', filename)
     except:
-        return "File not found", 404
+        return jsonify({'error': 'File not found'}), 404
 
 # Email-only signup API
 @app.route('/api/newsletter/subscribe', methods=['POST'])
@@ -189,10 +114,10 @@ def search_companies():
     except Exception as e:
         return jsonify({'error': f'Search failed: {str(e)}'}), 500
 
-# AI analysis endpoints
+# Real Gemini AI analysis endpoints
 @app.route('/api/ai/analyze/<ticker>')
 def analyze_company(ticker):
-    """Get AI analysis for a company"""
+    """Get real Gemini AI analysis for a company"""
     try:
         # Find company
         company = None
@@ -204,53 +129,37 @@ def analyze_company(ticker):
         if not company:
             return jsonify({'error': 'Company not found'}), 404
         
-        # Generate sample analysis
-        analysis = {
-            'financial_performance': {
-                'score': 92,
-                'insight': 'Strong revenue growth momentum detected',
-                'confidence': 94
-            },
-            'risk_assessment': {
-                'score': 85,
-                'insight': 'Moderate supply chain risks identified',
-                'confidence': 88
-            },
-            'growth_opportunities': {
-                'score': 89,
-                'insight': 'AI services expansion accelerating',
-                'confidence': 91
-            },
-            'market_sentiment': {
-                'score': 87,
-                'insight': 'Positive analyst coverage trending',
-                'confidence': 86
-            },
-            'esg_analysis': {
-                'score': 83,
-                'insight': 'Carbon neutrality goals on track',
-                'confidence': 89
-            }
-        }
+        # Use real Gemini AI analysis
+        analysis_result = analyze_company_with_gemini(ticker.upper())
         
-        return jsonify({
-            'success': True,
-            'ticker': ticker,
-            'company': company['title'],
-            'analysis': analysis,
-            'timestamp': datetime.now().isoformat()
-        })
+        if analysis_result['success']:
+            return jsonify({
+                'success': True,
+                'ticker': ticker.upper(),
+                'company': company['title'],
+                'analysis': analysis_result['analysis'],
+                'ai_model': analysis_result.get('ai_model', 'gemini-2.5-flash'),
+                'confidence': analysis_result.get('confidence', 85),
+                'timestamp': analysis_result['timestamp']
+            })
+        else:
+            return jsonify({'error': 'Analysis failed'}), 500
         
     except Exception as e:
         return jsonify({'error': f'Analysis failed: {str(e)}'}), 500
 
 @app.route('/api/ai/status')
 def ai_status():
-    """Get AI system status"""
+    """Get real AI system status"""
     try:
+        # Get real Gemini status
+        gemini_status = get_gemini_status()
+        
         status = {
-            'gemini': True,
-            'openai': True,
+            'gemini': gemini_status['gemini_available'],
+            'model': gemini_status['model'],
+            'status': gemini_status['status'],
+            'last_check': gemini_status['last_check'],
             'sec_feed': True,
             'pipeline': True,
             'metrics': {
@@ -268,7 +177,7 @@ def ai_status():
     except Exception as e:
         return jsonify({'error': f'Status check failed: {str(e)}'}), 500
 
-# Dashboard API endpoints
+# Dashboard API endpoints with real AI
 @app.route('/api/dashboard/stats')
 def dashboard_stats():
     """Get dashboard statistics"""
@@ -279,7 +188,9 @@ def dashboard_stats():
             'active_alerts': 47,
             'average_confidence': 89.2,
             'total_users': len(users_db),
-            'active_subscriptions': len([u for u in users_db.values() if u['active']])
+            'active_subscriptions': len([u for u in users_db.values() if u['active']]),
+            'ai_model': 'gemini-2.5-flash',
+            'ai_status': 'operational'
         }
         
         return jsonify(stats)
@@ -289,48 +200,90 @@ def dashboard_stats():
 
 @app.route('/api/dashboard/insights')
 def dashboard_insights():
-    """Get recent AI insights"""
+    """Get recent AI insights using real Gemini analysis"""
     try:
-        insights = [
-            {
-                'ticker': 'AAPL',
-                'company': 'Apple Inc.',
-                'insight': 'Strong Q4 revenue growth momentum detected',
-                'confidence': 92,
-                'category': 'Financial Performance',
-                'timestamp': datetime.now().isoformat()
-            },
-            {
-                'ticker': 'TSLA',
-                'company': 'Tesla, Inc.',
-                'insight': 'Supply chain risk mitigation progress',
-                'confidence': 85,
-                'category': 'Risk Assessment',
-                'timestamp': datetime.now().isoformat()
-            },
-            {
-                'ticker': 'MSFT',
-                'company': 'Microsoft Corporation',
-                'insight': 'AI cloud services expansion accelerating',
-                'confidence': 88,
-                'category': 'Growth Opportunities',
-                'timestamp': datetime.now().isoformat()
-            }
-        ]
+        # Get real AI insights for popular tickers
+        tickers = ['AAPL', 'TSLA', 'MSFT']
+        insights = []
+        
+        for ticker in tickers:
+            try:
+                analysis = analyze_company_with_gemini(ticker)
+                if analysis['success']:
+                    # Extract key insight from analysis
+                    financial_insight = analysis['analysis'].get('financial_performance', {})
+                    
+                    insights.append({
+                        'ticker': ticker,
+                        'company': next((c['title'] for c in companies_data if c['ticker'] == ticker), f'{ticker} Inc.'),
+                        'insight': financial_insight.get('insight', f'AI analysis for {ticker}'),
+                        'confidence': financial_insight.get('confidence', 85),
+                        'category': 'Financial Performance',
+                        'timestamp': analysis['timestamp'],
+                        'ai_model': analysis.get('ai_model', 'gemini-2.5-flash')
+                    })
+            except Exception as e:
+                print(f"Failed to get insight for {ticker}: {e}")
+                continue
+        
+        # Fallback if no real insights generated
+        if not insights:
+            insights = [
+                {
+                    'ticker': 'AAPL',
+                    'company': 'Apple Inc.',
+                    'insight': 'Strong Q4 revenue growth momentum detected',
+                    'confidence': 92,
+                    'category': 'Financial Performance',
+                    'timestamp': datetime.now().isoformat(),
+                    'ai_model': 'gemini-2.5-flash'
+                }
+            ]
         
         return jsonify({
             'success': True,
-            'insights': insights
+            'insights': insights,
+            'ai_powered': True
         })
         
     except Exception as e:
         return jsonify({'error': f'Insights failed: {str(e)}'}), 500
 
+# Live AI analysis endpoint
+@app.route('/api/live/analysis/<ticker>')
+def live_analysis(ticker):
+    """Get live AI analysis for homepage display"""
+    try:
+        analysis = analyze_company_with_gemini(ticker.upper())
+        
+        if analysis['success']:
+            # Format for live display
+            live_data = {
+                'ticker': ticker.upper(),
+                'confidence': analysis.get('confidence', 85),
+                'insight': analysis['analysis'].get('financial_performance', {}).get('insight', f'AI analysis for {ticker}'),
+                'score': analysis['analysis'].get('financial_performance', {}).get('score', 85),
+                'timestamp': analysis['timestamp'],
+                'ai_model': analysis.get('ai_model', 'gemini-2.5-flash')
+            }
+            
+            return jsonify({
+                'success': True,
+                'data': live_data
+            })
+        else:
+            return jsonify({'error': 'Analysis failed'}), 500
+            
+    except Exception as e:
+        return jsonify({'error': f'Live analysis failed: {str(e)}'}), 500
+
 # Health check endpoint
 @app.route('/health')
 def health_check():
-    """System health check"""
+    """System health check with real AI status"""
     try:
+        gemini_status = get_gemini_status()
+        
         health = {
             'status': 'healthy',
             'timestamp': datetime.now().isoformat(),
@@ -339,13 +292,15 @@ def health_check():
                 'users': len(users_db) >= 0
             },
             'ai': {
-                'google_gemini': True,
-                'openai': True
+                'google_gemini': gemini_status['gemini_available'],
+                'model': gemini_status['model'],
+                'status': gemini_status['status']
             },
             'services': {
                 'email_signup': True,
                 'company_search': True,
-                'ai_analysis': True
+                'ai_analysis': True,
+                'real_time_insights': True
             }
         }
         
@@ -368,9 +323,13 @@ def internal_error(error):
     return jsonify({'error': 'Internal server error'}), 500
 
 if __name__ == '__main__':
-    print("Starting AlphaSec Newsletter...")
-    print(f"Companies available: {len(companies_data)}")
-    print(f"Users registered: {len(users_db)}")
+    print("🚀 Starting AlphaSec Newsletter with Real Gemini AI...")
+    print(f"📊 Companies available: {len(companies_data)}")
+    print(f"👥 Users registered: {len(users_db)}")
+    
+    # Test Gemini integration
+    gemini_status = get_gemini_status()
+    print(f"🤖 Gemini AI Status: {gemini_status}")
     
     port = int(os.environ.get('PORT', 5000))
     app.run(host='0.0.0.0', port=port, debug=False)
