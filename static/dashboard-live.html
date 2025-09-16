@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="/alphasec-styles.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Dashboard - AlphaSec Newsletter</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .pulse { animation: pulse 2s infinite; }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        .live-indicator {
+            width: 8px;
+            height: 8px;
+            background-color: #10b981;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+    </style>
+</head>
+<body class="bg-slate-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-2">
+                    <div class="w-8 h-8 bg-gradient-to-br from-blue-600 to-purple-600 rounded-lg flex items-center justify-center">
+                        <span class="text-white font-bold text-sm">📊</span>
+                    </div>
+                    <a href="/" class="text-xl font-bold text-slate-900 hover:text-alpha-navy transition-colors">
+                        AlphaSec Newsletter
+                    </a>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-6">
+                    <div class="flex space-x-6">
+                        <a href="/" class="text-slate-600 hover:text-alpha-navy transition-colors font-medium">Home</a>
+                        <a href="/features.html" class="text-slate-600 hover:text-alpha-navy transition-colors font-medium">Features</a>
+                        <a href="/dashboard-live.html" class="text-alpha-navy font-medium border-b-2 border-alpha-navy pb-1">Live Dashboard</a>
+                        <a href="/help-center.html" class="text-slate-600 hover:text-alpha-navy transition-colors font-medium">Help</a>
+                    </div>
+                    
+                    <div class="flex items-center space-x-4 border-l border-slate-200 pl-6">
+                        <a href="/signup.html" class="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-6 py-2 rounded-lg hover:from-blue-700 hover:to-purple-700 transition-all duration-200 font-semibold shadow-md hover:shadow-lg">
+                            Get Free Access
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="p-2 rounded-md text-slate-600 hover:text-alpha-navy hover:bg-slate-100 transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Header -->
+    <div class="gradient-bg text-white py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between">
+                <div>
+                    <h1 class="text-3xl font-bold mb-2">Live SEC Intelligence Dashboard</h1>
+                    <p class="text-white/80">Real-time insights powered by AI</p>
+                </div>
+                <div class="mt-4 md:mt-0 flex items-center space-x-4">
+                    <div class="flex items-center space-x-2 bg-white/20 backdrop-blur-sm rounded-lg px-4 py-2">
+                        <div class="live-indicator"></div>
+                        <span class="text-sm font-medium">Live</span>
+                    </div>
+                    <div class="bg-white/20 backdrop-blur-sm rounded-lg px-4 py-2">
+                        <span class="text-sm">Last Updated: </span>
+                        <span class="font-semibold" id="lastUpdated">Loading...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Overview -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8" id="statsGrid">
+            <!-- Stats will be loaded dynamically -->
+        </div>
+
+        <!-- Main Dashboard Content -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+            <!-- Recent Insights -->
+            <div class="lg:col-span-2">
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-xl font-bold text-slate-900">Latest AI Insights</h2>
+                        <div class="flex items-center space-x-2">
+                            <div class="live-indicator"></div>
+                            <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-medium">Live</span>
+                        </div>
+                    </div>
+                    
+                    <div id="insightsContainer" class="space-y-4">
+                        <!-- Insights will be loaded dynamically -->
+                    </div>
+
+                    <div class="mt-6 text-center">
+                        <a href="/signup.html" class="inline-flex items-center px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg hover:from-blue-700 hover:to-purple-700 transition-all duration-200 font-semibold">
+                            Get Full Access to All Insights
+                            <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="space-y-6">
+                <!-- AI Metrics Overview -->
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <h3 class="text-lg font-bold text-slate-900 mb-4">AI Metrics Categories</h3>
+                    <div id="metricsContainer" class="space-y-3">
+                        <!-- Metrics will be loaded dynamically -->
+                    </div>
+                </div>
+
+                <!-- Recent Filings -->
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <h3 class="text-lg font-bold text-slate-900 mb-4">Recent SEC Filings</h3>
+                    <div id="filingsContainer" class="space-y-3">
+                        <!-- Filings will be loaded dynamically -->
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <h3 class="text-lg font-bold text-slate-900 mb-4">Quick Actions</h3>
+                    <div class="space-y-3">
+                        <a href="/signup.html" class="block w-full bg-blue-50 text-blue-700 px-4 py-3 rounded-lg hover:bg-blue-100 transition-colors text-center font-medium">
+                            📧 Subscribe to Newsletter
+                        </a>
+                        <a href="/demo-newsletter.html" class="block w-full bg-green-50 text-green-700 px-4 py-3 rounded-lg hover:bg-green-100 transition-colors text-center font-medium">
+                            👀 View Sample Newsletter
+                        </a>
+                        <a href="/features.html" class="block w-full bg-purple-50 text-purple-700 px-4 py-3 rounded-lg hover:bg-purple-100 transition-colors text-center font-medium">
+                            🚀 Explore All Features
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <div class="flex items-center justify-center space-x-2 mb-4">
+                    <div class="w-8 h-8 bg-gradient-to-br from-blue-600 to-purple-600 rounded-lg flex items-center justify-center">
+                        <span class="text-white font-bold text-sm">📊</span>
+                    </div>
+                    <span class="text-xl font-bold">AlphaSec Newsletter</span>
+                </div>
+                <p class="text-slate-400 mb-6">AI-Powered SEC Filing Intelligence</p>
+                <div class="flex justify-center space-x-6">
+                    <a href="/" class="text-slate-400 hover:text-white transition-colors">Home</a>
+                    <a href="/features.html" class="text-slate-400 hover:text-white transition-colors">Features</a>
+                    <a href="/help-center.html" class="text-slate-400 hover:text-white transition-colors">Help</a>
+                    <a href="/privacy-policy.html" class="text-slate-400 hover:text-white transition-colors">Privacy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // API endpoints
+        const API_BASE = '';
+        
+        // Load dashboard data
+        async function loadDashboardData() {
+            try {
+                // Load stats
+                const statsResponse = await fetch(`${API_BASE}/api/dashboard/stats`);
+                const stats = await statsResponse.json();
+                renderStats(stats);
+                
+                // Load insights
+                const insightsResponse = await fetch(`${API_BASE}/api/dashboard/insights?limit=5`);
+                const insights = await insightsResponse.json();
+                renderInsights(insights.insights);
+                
+                // Load metrics
+                const metricsResponse = await fetch(`${API_BASE}/api/dashboard/metrics`);
+                const metrics = await metricsResponse.json();
+                renderMetrics(metrics.categories.slice(0, 5));
+                
+                // Load filings
+                const filingsResponse = await fetch(`${API_BASE}/api/dashboard/filings?limit=3`);
+                const filings = await filingsResponse.json();
+                renderFilings(filings.filings);
+                
+                // Update timestamp
+                document.getElementById('lastUpdated').textContent = new Date().toLocaleTimeString();
+                
+            } catch (error) {
+                console.error('Error loading dashboard data:', error);
+                // Fallback to demo data if API fails
+                loadDemoData();
+            }
+        }
+        
+        function renderStats(stats) {
+            const statsGrid = document.getElementById('statsGrid');
+            statsGrid.innerHTML = `
+                <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-slate-600">Companies Monitored</p>
+                            <p class="text-3xl font-bold text-slate-900">${stats.companies_monitored.toLocaleString()}</p>
+                        </div>
+                        <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                            <span class="text-blue-600 text-xl">🏢</span>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex items-center">
+                        <span class="text-green-500 text-sm font-medium">+2.3%</span>
+                        <span class="text-slate-500 text-sm ml-2">vs last month</span>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-slate-600">AI Insights Generated</p>
+                            <p class="text-3xl font-bold text-slate-900">${stats.insights_generated.toLocaleString()}</p>
+                        </div>
+                        <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                            <span class="text-green-600 text-xl">🤖</span>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex items-center">
+                        <span class="text-green-500 text-sm font-medium">+15.2%</span>
+                        <span class="text-slate-500 text-sm ml-2">vs last week</span>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-slate-600">High Confidence Alerts</p>
+                            <p class="text-3xl font-bold text-slate-900">${stats.high_confidence_alerts}</p>
+                        </div>
+                        <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center">
+                            <span class="text-yellow-600 text-xl">⚡</span>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex items-center">
+                        <span class="text-yellow-500 text-sm font-medium">+8.1%</span>
+                        <span class="text-slate-500 text-sm ml-2">vs yesterday</span>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-slate-600">Average Confidence</p>
+                            <p class="text-3xl font-bold text-slate-900">${stats.average_confidence}%</p>
+                        </div>
+                        <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
+                            <span class="text-purple-600 text-xl">📈</span>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex items-center">
+                        <span class="text-green-500 text-sm font-medium">+1.4%</span>
+                        <span class="text-slate-500 text-sm ml-2">vs last month</span>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function renderInsights(insights) {
+            const container = document.getElementById('insightsContainer');
+            container.innerHTML = insights.map(insight => {
+                const confidenceColor = insight.confidence >= 90 ? 'green' : insight.confidence >= 80 ? 'yellow' : 'blue';
+                return `
+                    <div class="border border-slate-200 rounded-lg p-4 hover:bg-slate-50 transition-colors">
+                        <div class="flex items-start justify-between mb-2">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                                    <span class="font-bold text-blue-600">${insight.company}</span>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold text-slate-900">${insight.company}</h3>
+                                    <p class="text-sm text-slate-600">${insight.category}</p>
+                                </div>
+                            </div>
+                            <span class="bg-${confidenceColor}-100 text-${confidenceColor}-800 px-2 py-1 rounded text-xs font-medium">${insight.confidence}% Confidence</span>
+                        </div>
+                        <p class="text-slate-700 mb-2">${insight.insight}</p>
+                        <div class="flex items-center justify-between text-sm text-slate-500">
+                            <span>${insight.category}</span>
+                            <span>${insight.timestamp}</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+        
+        function renderMetrics(metrics) {
+            const container = document.getElementById('metricsContainer');
+            container.innerHTML = metrics.map(metric => `
+                <div class="flex items-center justify-between">
+                    <span class="text-sm text-slate-600">${metric.name}</span>
+                    <span class="text-sm font-medium text-slate-900">${metric.count} insights</span>
+                </div>
+            `).join('') + `
+                <div class="mt-4 pt-4 border-t border-slate-200">
+                    <p class="text-xs text-slate-500">+12 more categories available with full access</p>
+                </div>
+            `;
+        }
+        
+        function renderFilings(filings) {
+            const container = document.getElementById('filingsContainer');
+            container.innerHTML = filings.map(filing => {
+                const priorityColor = filing.priority === 'High' ? 'red' : filing.priority === 'Medium' ? 'yellow' : 'green';
+                return `
+                    <div class="flex items-center justify-between p-3 bg-slate-50 rounded-lg hover:bg-slate-100 transition-colors">
+                        <div>
+                            <p class="font-medium text-slate-900 text-sm">${filing.company_name}</p>
+                            <p class="text-xs text-slate-600">${filing.filing_type} • ${filing.timestamp}</p>
+                        </div>
+                        <span class="text-xs px-2 py-1 rounded bg-${priorityColor}-100 text-${priorityColor}-800">${filing.priority}</span>
+                    </div>
+                `;
+            }).join('');
+        }
+        
+        function loadDemoData() {
+            // Fallback demo data
+            const demoStats = {
+                companies_monitored: 12847,
+                insights_generated: 1247,
+                high_confidence_alerts: 47,
+                average_confidence: 89.2
+            };
+            renderStats(demoStats);
+            
+            document.getElementById('lastUpdated').textContent = new Date().toLocaleTimeString();
+        }
+        
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            loadDashboardData();
+            
+            // Refresh data every 30 seconds
+            setInterval(loadDashboardData, 30000);
+            
+            // Mobile menu toggle
+            document.getElementById('mobile-menu-button')?.addEventListener('click', function() {
+                alert('Mobile menu - would show navigation options');
+            });
+        });
+    </script>
+</body>
+</html>
+

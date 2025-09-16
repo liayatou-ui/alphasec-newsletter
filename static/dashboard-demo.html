@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="/alphasec-styles.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlphaSec Newsletter - AI-Powered SEC Filing Intelligence</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-slate-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-2">
+                    <div class="w-8 h-8 bg-gradient-to-br from-blue-600 to-purple-600 rounded-lg flex items-center justify-center">
+                        <span class="text-white font-bold text-sm">📊</span>
+                    </div>
+                    <a href="/" class="text-xl font-bold text-slate-900 hover:text-alpha-navy transition-colors">
+                        AlphaSec Newsletter
+                    </a>
+                </div>
+                
+                <!-- Desktop Navigation                 <div class="hidden md:flex items-center space-x-6">
+                    <div class="flex space-x-6">
+                        <a href="/" class="text-slate-600 hover:text-alpha-navy transition-colors font-medium">Home</a>
+                        <a href="/features.html" class="text-slate-600 hover:text-alpha-navy transition-colors font-medium">Features</a>
+                        <a href="/dashboard-demo.html" class="text-alpha-navy font-medium border-b-2 border-alpha-navy pb-1">Dashboard</a>
+                        <a href="/help-center.html" class="text-slate-600 hover:text-alpha-navy transition-colors font-medium">Help</a>
+                    </div>
+                    
+                    <div class="flex items-center space-x-4 border-l border-slate-200 pl-6">
+                        <a href="/signup.html" class="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-6 py-2 rounded-lg hover:from-blue-700 hover:to-purple-700 transition-all duration-200 font-semibold shadow-md hover:shadow-lg">
+                            Get Free Access
+                        </a>
+                    </div>
+                </div>tton" class="p-2 rounded-md text-alpha-gray hover:text-alpha-navy hover:bg-slate-100">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="md:hidden hidden border-t border-slate-200 py-4">
+                <div class="space-y-2">
+                    <a href="#dashboard" class="block px-3 py-2 text-alpha-navy font-medium bg-blue-50 rounded-lg">Dashboard</a>
+                    <a href="#watchlists" class="block px-3 py-2 text-alpha-gray hover:text-alpha-navy hover:bg-slate-50 rounded-lg">Watchlists</a>
+                    <a href="#analytics" class="block px-3 py-2 text-alpha-gray hover:text-alpha-navy hover:bg-slate-50 rounded-lg">Analytics</a>
+                    <a href="#alerts" class="block px-3 py-2 text-alpha-gray hover:text-alpha-navy hover:bg-slate-50 rounded-lg">Alerts</a>
+                    <a href="#settings" class="block px-3 py-2 text-alpha-gray hover:text-alpha-navy hover:bg-slate-50 rounded-lg">Settings</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Dashboard Section -->
+        <div id="dashboard-section">
+            <!-- Welcome Section -->
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold text-slate-900 mb-2">Dashboard</h1>
+                <p class="text-slate-600">Monitor your SEC filing insights and manage your watchlists</p>
+            </div>
+
+            <!-- Subscription Status Banner -->
+            <div class="mb-8 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg p-6 text-white">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h3 class="text-lg font-semibold mb-2">Professional Plan Active</h3>
+                        <p class="text-blue-100">You have access to all premium features including real-time alerts, advanced analytics, and API access.</p>
+                    </div>
+                    <div class="flex space-x-3">
+                        <button class="bg-white text-alpha-navy px-4 py-2 rounded-lg font-medium hover:bg-blue-50 transition-colors">
+                            Upgrade Plan
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <div class="bg-white rounded-lg shadow-sm p-6 border border-slate-200">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                            <span class="text-alpha-navy text-xl">📋</span>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm font-medium text-slate-600">Watchlist Companies</p>
+                            <p class="text-2xl font-bold text-slate-900">127</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-sm p-6 border border-slate-200">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                            <span class="text-green-600 text-xl">📊</span>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm font-medium text-slate-600">New Filings Today</p>
+                            <p class="text-2xl font-bold text-slate-900">23</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-sm p-6 border border-slate-200">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center">
+                            <span class="text-yellow-600 text-xl">⚡</span>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm font-medium text-slate-600">Alerts Sent</p>
+                            <p class="text-2xl font-bold text-slate-900">89</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-sm p-6 border border-slate-200">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
+                            <span class="text-purple-600 text-xl">🤖</span>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm font-medium text-slate-600">AI Analyses</p>
+                            <p class="text-2xl font-bold text-slate-900">456</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <!-- Recent Filings -->
+                <div class="bg-white rounded-lg shadow-sm border border-slate-200">
+                    <div class="p-6 border-b border-slate-200">
+                        <div class="flex items-center justify-between">
+                            <h2 class="text-lg font-semibold text-slate-900">Recent SEC Filings</h2>
+                            <button class="text-alpha-navy hover:text-blue-700 text-sm font-medium">View All</button>
+                        </div>
+                        <p class="text-sm text-slate-600">Latest filings from your watchlist companies</p>
+                    </div>
+                    <div class="p-6">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between p-4 bg-slate-50 rounded-lg hover:bg-slate-100 transition-colors">
+                                <div>
+                                    <p class="font-medium text-slate-900">Apple Inc. (AAPL)</p>
+                                    <p class="text-sm text-slate-600">10-Q filing • 2 hours ago</p>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <span class="text-xs px-2 py-1 rounded bg-yellow-100 text-yellow-800">Medium</span>
+                                    <button class="text-alpha-navy hover:text-blue-700 text-sm">View</button>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between p-4 bg-slate-50 rounded-lg hover:bg-slate-100 transition-colors">
+                                <div>
+                                    <p class="font-medium text-slate-900">Microsoft Corp. (MSFT)</p>
+                                    <p class="text-sm text-slate-600">8-K filing • 5 hours ago</p>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <span class="text-xs px-2 py-1 rounded bg-red-100 text-red-800">High</span>
+                                    <button class="text-alpha-navy hover:text-blue-700 text-sm">View</button>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between p-4 bg-slate-50 rounded-lg hover:bg-slate-100 transition-colors">
+                                <div>
+                                    <p class="font-medium text-slate-900">Tesla Inc. (TSLA)</p>
+                                    <p class="text-sm text-slate-600">10-K filing • 1 day ago</p>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <span class="text-xs px-2 py-1 rounded bg-green-100 text-green-800">Low</span>
+                                    <button class="text-alpha-navy hover:text-blue-700 text-sm">View</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Insights -->
+                <div class="bg-white rounded-lg shadow-sm border border-slate-200">
+                    <div class="p-6 border-b border-slate-200">
+                        <div class="flex items-center justify-between">
+                            <h2 class="text-lg font-semibold text-slate-900">AI Insights</h2>
+                            <button class="text-alpha-navy hover:text-blue-700 text-sm font-medium">View All</button>
+                        </div>
+                        <p class="text-sm text-slate-600">Key insights and risk assessments</p>
+                    </div>
+                    <div class="p-6">
+                        <div class="space-y-4">
+                            <div class="flex items-start space-x-4 p-4 bg-red-50 rounded-lg border border-red-200">
+                                <div class="w-8 h-8 bg-red-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <span class="text-red-600 text-sm">🚨</span>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-slate-900">ACME Corp (ACME)</p>
+                                    <p class="text-sm text-slate-600 mt-1">Debt-to-equity ratio increased significantly</p>
+                                    <p class="text-xs text-slate-500 mt-2">2 hours ago • Confidence: 94%</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-4 p-4 bg-green-50 rounded-lg border border-green-200">
+                                <div class="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <span class="text-green-600 text-sm">✅</span>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-slate-900">GrowthCo (GRTH)</p>
+                                    <p class="text-sm text-slate-600 mt-1">Strong cash flow improvements noted</p>
+                                    <p class="text-xs text-slate-500 mt-2">1 day ago • Confidence: 91%</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="bg-white rounded-lg shadow-sm border border-slate-200">
+                <div class="p-6 border-b border-slate-200">
+                    <h2 class="text-lg font-semibold text-slate-900">Quick Actions</h2>
+                    <p class="text-sm text-slate-600">Manage your SEC monitoring preferences</p>
+                </div>
+                <div class="p-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <button class="flex flex-col items-center p-4 bg-blue-50 rounded-lg hover:bg-blue-100 transition-colors" onclick="showSection('watchlists')">
+                            <span class="text-alpha-navy text-2xl mb-2">➕</span>
+                            <span class="font-medium text-slate-900">Add Company</span>
+                            <span class="text-sm text-slate-600">to Watchlist</span>
+                        </button>
+
+                        <button class="flex flex-col items-center p-4 bg-green-50 rounded-lg hover:bg-green-100 transition-colors" onclick="showSection('alerts')">
+                            <span class="text-green-600 text-2xl mb-2">⚙️</span>
+                            <span class="font-medium text-slate-900">Configure Alerts</span>
+                            <span class="text-sm text-slate-600">Set preferences</span>
+                        </button>
+
+                        <button class="flex flex-col items-center p-4 bg-purple-50 rounded-lg hover:bg-purple-100 transition-colors" onclick="showSection('analytics')">
+                            <span class="text-purple-600 text-2xl mb-2">📊</span>
+                            <span class="font-medium text-slate-900">View Analytics</span>
+                            <span class="text-sm text-slate-600">Detailed reports</span>
+                        </button>
+
+                        <button class="flex flex-col items-center p-4 bg-yellow-50 rounded-lg hover:bg-yellow-100 transition-colors" onclick="showSection('settings')">
+                            <span class="text-yellow-600 text-2xl mb-2">🔧</span>
+                            <span class="font-medium text-slate-900">Account Settings</span>
+                            <span class="text-sm text-slate-600">Manage profile</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Note: Other sections (watchlists, analytics, alerts, settings) would be included here -->
+        <!-- For demo purposes, showing just the main dashboard -->
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobileMenuButton');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        mobileMenuButton?.addEventListener('click', function() {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Navigation handling
+        function showSection(sectionId) {
+            alert(`Navigating to ${sectionId} section - Full implementation includes comprehensive ${sectionId} management features`);
+        }
+
+        // Demo message
+        setTimeout(() => {
+            const banner = document.createElement('div');
+            banner.className = 'fixed top-4 right-4 bg-alpha-navy text-white px-4 py-2 rounded-lg shadow-lg z-50';
+            banner.innerHTML = '🎯 Demo Dashboard - All subscription features included!';
+            document.body.appendChild(banner);
+            
+            setTimeout(() => {
+                banner.remove();
+            }, 5000);
+        }, 1000);
+    </script>
+<script src="/enhanced-mobile-menu.js"></script>
+</body>
+</html>
+

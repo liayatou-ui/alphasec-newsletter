@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="/alphasec-styles.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlphaSec Newsletter - AI-Powered SEC Filing Intelligence</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'alpha-navy': '#1e3a8a',
+                        'alpha-gold': '#f59e0b',
+                        'alpha-dark': '#0f172a',
+                        'alpha-gray': '#64748b'
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <img src="/alphasec-logo.png" alt="AlphaSec Newsletter" class="h-10 w-10">
+                    <div class="text-xl font-bold text-alpha-navy">
+                        Alpha<span class="text-alpha-gold">SEC</span>
+                        <span class="text-sm font-normal text-alpha-gray ml-2">Newsletter</span>
+                    </div>
+                </div>
+                
+                <!-- User Menu -->
+                <div class="flex items-center space-x-4">
+                    <span class="text-alpha-gray">Welcome back, John</span>
+                    <a href="/dashboard.html" class="text-alpha-navy hover:text-alpha-gold transition-colors font-medium">Dashboard</a>
+                    <a href="/logout" class="text-alpha-gray hover:text-red-600 transition-colors font-medium">Logout</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="mb-8">
+            <h1 class="text-3xl font-bold text-alpha-navy">My Account</h1>
+            <p class="text-alpha-gray mt-2">Manage your AlphaSec Newsletter subscription and preferences</p>
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-8">
+            <!-- Subscription Overview -->
+            <div class="lg:col-span-2">
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 mb-6">
+                    <h2 class="text-xl font-semibold text-alpha-navy mb-4">Subscription Overview</h2>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-alpha-gray">Current Plan</span>
+                                <span class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-sm font-medium">Active</span>
+                            </div>
+                            <div class="text-2xl font-bold text-alpha-navy">Professional</div>
+                            <div class="text-alpha-gray">$79/month</div>
+                        </div>
+                        
+                        <div>
+                            <div class="text-alpha-gray mb-2">Next Billing Date</div>
+                            <div class="text-lg font-semibold text-alpha-navy">December 15, 2025</div>
+                            <div class="text-alpha-gray">Auto-renewal enabled</div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6 pt-6 border-t border-gray-200">
+                        <div class="grid grid-cols-3 gap-4 text-center">
+                            <div>
+                                <div class="text-2xl font-bold text-alpha-navy">25</div>
+                                <div class="text-sm text-alpha-gray">Companies</div>
+                            </div>
+                            <div>
+                                <div class="text-2xl font-bold text-alpha-navy">8</div>
+                                <div class="text-sm text-alpha-gray">AI Insights</div>
+                            </div>
+                            <div>
+                                <div class="text-2xl font-bold text-alpha-navy">Daily</div>
+                                <div class="text-sm text-alpha-gray">Delivery</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6 flex space-x-4">
+                        <button class="bg-alpha-navy text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                            Upgrade Plan
+                        </button>
+                        <button class="border border-gray-300 text-alpha-gray px-4 py-2 rounded-lg hover:bg-gray-50 transition-colors">
+                            Manage Billing
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Watchlist Management -->
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 mb-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-xl font-semibold text-alpha-navy">My Watchlist</h2>
+                        <button class="bg-alpha-gold text-white px-4 py-2 rounded-lg hover:bg-yellow-500 transition-colors">
+                            Add Company
+                        </button>
+                    </div>
+                    
+                    <div class="text-sm text-alpha-gray mb-4">15 of 25 companies</div>
+                    
+                    <div class="grid md:grid-cols-3 gap-4">
+                        <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                            <div>
+                                <div class="font-semibold text-alpha-navy">AAPL</div>
+                                <div class="text-sm text-alpha-gray">Apple Inc.</div>
+                            </div>
+                            <button class="text-red-600 hover:text-red-800">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        
+                        <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                            <div>
+                                <div class="font-semibold text-alpha-navy">MSFT</div>
+                                <div class="text-sm text-alpha-gray">Microsoft Corp.</div>
+                            </div>
+                            <button class="text-red-600 hover:text-red-800">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        
+                        <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                            <div>
+                                <div class="font-semibold text-alpha-navy">TSLA</div>
+                                <div class="text-sm text-alpha-gray">Tesla Inc.</div>
+                            </div>
+                            <button class="text-red-600 hover:text-red-800">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Insights Configuration -->
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                    <h2 class="text-xl font-semibold text-alpha-navy mb-4">AI Insights Configuration</h2>
+                    <p class="text-alpha-gray mb-6">Select up to 8 AI insight categories for your personalized newsletter</p>
+                    
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="flex items-center p-3 border border-alpha-gold bg-blue-50 rounded-lg">
+                            <input type="checkbox" checked class="mr-3 text-alpha-gold">
+                            <div>
+                                <div class="font-medium text-alpha-navy">Financial Performance</div>
+                                <div class="text-sm text-alpha-gray">Revenue and profitability analysis</div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center p-3 border border-alpha-gold bg-blue-50 rounded-lg">
+                            <input type="checkbox" checked class="mr-3 text-alpha-gold">
+                            <div>
+                                <div class="font-medium text-alpha-navy">Risk Assessment</div>
+                                <div class="text-sm text-alpha-gray">Comprehensive risk evaluation</div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center p-3 border border-gray-200 rounded-lg">
+                            <input type="checkbox" class="mr-3">
+                            <div>
+                                <div class="font-medium text-alpha-navy">ESG Analysis</div>
+                                <div class="text-sm text-alpha-gray">Environmental and governance metrics</div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center p-3 border border-gray-200 rounded-lg">
+                            <input type="checkbox" class="mr-3">
+                            <div>
+                                <div class="font-medium text-alpha-navy">Market Sentiment</div>
+                                <div class="text-sm text-alpha-gray">Investor sentiment analysis</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="mt-6 bg-alpha-navy text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                        Save Preferences
+                    </button>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="space-y-6">
+                <!-- Quick Actions -->
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                    <h3 class="text-lg font-semibold text-alpha-navy mb-4">Quick Actions</h3>
+                    <div class="space-y-3">
+                        <a href="/dashboard.html" class="block w-full text-left p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+                            <div class="font-medium text-alpha-navy">View Dashboard</div>
+                            <div class="text-sm text-alpha-gray">Access your analytics</div>
+                        </a>
+                        
+                        <a href="/newsletter-preview" class="block w-full text-left p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+                            <div class="font-medium text-alpha-navy">Preview Newsletter</div>
+                            <div class="text-sm text-alpha-gray">See your latest insights</div>
+                        </a>
+                        
+                            <div class="font-medium text-alpha-navy">Upgrade Plan</div>
+                            <div class="text-sm text-alpha-gray">Unlock more features</div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                    <h3 class="text-lg font-semibold text-alpha-navy mb-4">Recent Activity</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-start space-x-3">
+                            <div class="w-2 h-2 bg-alpha-gold rounded-full mt-2"></div>
+                            <div>
+                                <div class="text-sm font-medium text-alpha-navy">Newsletter delivered</div>
+                                <div class="text-xs text-alpha-gray">2 hours ago</div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-3">
+                            <div class="w-2 h-2 bg-green-500 rounded-full mt-2"></div>
+                            <div>
+                                <div class="text-sm font-medium text-alpha-navy">AAPL insight generated</div>
+                                <div class="text-xs text-alpha-gray">4 hours ago</div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-3">
+                            <div class="w-2 h-2 bg-blue-500 rounded-full mt-2"></div>
+                            <div>
+                                <div class="text-sm font-medium text-alpha-navy">Watchlist updated</div>
+                                <div class="text-xs text-alpha-gray">1 day ago</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/enhanced-mobile-menu.js"></script>
+</body>
+</html>
+

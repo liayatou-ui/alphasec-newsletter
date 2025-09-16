@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="/alphasec-styles.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlphaSec Newsletter - AI-Powered SEC Filing Intelligence</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'alpha-navy': '#1e3a8a',
+                        'alpha-gold': '#f59e0b',
+                        'alpha-dark': '#0f172a',
+                        'alpha-gray': '#64748b'
+                    },
+                    fontFamily: {
+                        'tech': ['Inter', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #1e40af 100%);
+        }
+        .tech-grid {
+            background-image: 
+                linear-gradient(rgba(59, 130, 246, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(59, 130, 246, 0.1) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        .glow-effect {
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+        }
+        .data-card {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .pulse-dot {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        .typing-animation {
+            overflow: hidden;
+            border-right: 2px solid #f59e0b;
+            white-space: nowrap;
+            animation: typing 3s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        @keyframes blink-caret {
+            from, to { border-color: transparent; }
+            50% { border-color: #f59e0b; }
+        }
+    </style>
+</head>
+<body class="font-tech bg-white text-alpha-dark">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-white/95 backdrop-blur-sm border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <img src="/alphasec-logo.png" alt="AlphaSec Newsletter" class="h-10 w-10">
+                    <div class="text-xl font-bold text-alpha-navy">
+                        Alpha<span class="text-alpha-gold">SEC</span>
+                        <span class="text-sm font-normal text-alpha-gray ml-2">Newsletter</span>
+                    </div>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden lg:flex items-center space-x-8">
+                    <a href="#features" class="text-alpha-gray hover:text-alpha-navy transition-colors font-medium">Features</a>
+                    <a href="#pricing" class="text-alpha-gray hover:text-alpha-navy transition-colors font-medium">Pricing</a>
+                    <a href="#api" class="text-alpha-gray hover:text-alpha-navy transition-colors font-medium">API</a>
+                    <a href="/login.html" class="text-alpha-gray hover:text-alpha-navy transition-colors font-medium">Login</a>
+                    <button class="bg-gradient-to-r from-alpha-navy to-blue-600 text-white px-6 py-2 rounded-lg hover:shadow-lg transition-all duration-200 font-semibold">
+                        Get Free Access
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="lg:hidden">
+                    <button id="mobile-menu-button" class="p-2 rounded-md text-alpha-gray hover:text-alpha-navy">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="lg:hidden hidden bg-white border-t border-gray-200">
+            <div class="px-4 py-6 space-y-4">
+                <a href="#features" class="block text-alpha-gray hover:text-alpha-navy font-medium py-2">Features</a>
+                <a href="#pricing" class="block text-alpha-gray hover:text-alpha-navy font-medium py-2">Pricing</a>
+                <a href="#api" class="block text-alpha-gray hover:text-alpha-navy font-medium py-2">API</a>
+                <a href="/login.html" class="block text-alpha-gray hover:text-alpha-navy font-medium py-2">Login</a>
+                <button class="w-full bg-gradient-to-r from-alpha-navy to-blue-600 text-white px-6 py-3 rounded-lg font-semibold">
+                    Get Free Access
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-16 gradient-bg tech-grid min-h-screen flex items-center">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- Left Column -->
+                <div class="text-white">
+                    <div class="inline-flex items-center bg-white/10 rounded-full px-4 py-2 mb-6">
+                        <span class="pulse-dot w-2 h-2 bg-alpha-gold rounded-full mr-2"></span>
+                        <span class="text-sm font-medium">Live SEC Data Processing</span>
+                    </div>
+                    
+                    <h1 class="text-5xl lg:text-6xl font-bold mb-6 leading-tight">
+                        Extract <span class="text-alpha-gold">Alpha</span><br>
+                        from SEC Filings
+                    </h1>
+                    
+                    <p class="text-xl text-blue-100 mb-8 leading-relaxed">
+                        AI-powered intelligence platform that transforms complex SEC documents into actionable investment insights. Get the edge you need in today's markets.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4 mb-8">
+                        <button class="bg-alpha-gold text-alpha-dark px-8 py-4 rounded-lg font-semibold text-lg hover:bg-yellow-400 transition-colors glow-effect">
+                            Get Free Access
+                        </button>
+                        <button class="border-2 border-white/30 text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-white/10 transition-colors">
+                            Watch Demo
+                        </button>
+                    </div>
+                    
+                    <div class="flex items-center space-x-6 text-sm text-blue-200">
+                        <div class="flex items-center">
+                            <svg class="w-5 h-5 mr-2 text-alpha-gold" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            No credit card required
+                        </div>
+                        <div class="flex items-center">
+                            <svg class="w-5 h-5 mr-2 text-alpha-gold" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            30-day free trial
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right Column - Live Data Dashboard -->
+                <div class="relative">
+                    <div class="data-card rounded-2xl p-6 text-white">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-lg font-semibold">Live Market Intelligence</h3>
+                            <div class="flex items-center text-alpha-gold">
+                                <span class="pulse-dot w-2 h-2 bg-alpha-gold rounded-full mr-2"></span>
+                                <span class="text-sm">Real-time</span>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between p-3 bg-white/5 rounded-lg">
+                                <div>
+                                    <div class="font-semibold">AAPL</div>
+                                    <div class="text-sm text-blue-200">Strong Q4 Growth Signal</div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-alpha-gold font-bold">94%</div>
+                                    <div class="text-xs text-blue-200">Confidence</div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center justify-between p-3 bg-white/5 rounded-lg">
+                                <div>
+                                    <div class="font-semibold">TSLA</div>
+                                    <div class="text-sm text-blue-200">Supply Chain Optimization</div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-alpha-gold font-bold">87%</div>
+                                    <div class="text-xs text-blue-200">Confidence</div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center justify-between p-3 bg-white/5 rounded-lg">
+                                <div>
+                                    <div class="font-semibold">MSFT</div>
+                                    <div class="text-sm text-blue-200">AI Revenue Acceleration</div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-alpha-gold font-bold">91%</div>
+                                    <div class="text-xs text-blue-200">Confidence</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 pt-4 border-t border-white/10">
+                            <div class="text-sm text-blue-200 typing-animation">
+                                Processing 12,847 companies • 17 AI metrics • Real-time analysis
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="text-center stats-counter">
+                    <div class="text-4xl font-bold text-alpha-navy">12,847</div>
+                    <div class="text-alpha-gray font-medium">Companies Monitored</div>
+                </div>
+                <div class="text-center stats-counter">
+                    <div class="text-4xl font-bold text-alpha-navy">17</div>
+                    <div class="text-alpha-gray font-medium">AI Insight Categories</div>
+                </div>
+                <div class="text-center stats-counter">
+                    <div class="text-4xl font-bold text-alpha-navy">50,000+</div>
+                    <div class="text-alpha-gray font-medium">Filings Analyzed</div>
+                </div>
+                <div class="text-center stats-counter">
+                    <div class="text-4xl font-bold text-alpha-navy">95%</div>
+                    <div class="text-alpha-gray font-medium">Accuracy Rate</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-alpha-navy mb-4">
+                    Intelligence That Drives <span class="text-alpha-gold">Alpha</span>
+                </h2>
+                <p class="text-xl text-alpha-gray max-w-3xl mx-auto">
+                    Transform raw SEC data into actionable insights with our advanced AI platform
+                </p>
+            </div>
+            
+            <div class="grid lg:grid-cols-3 gap-8">
+                <div class="feature-card p-8 rounded-2xl border border-gray-200 hover:shadow-xl transition-all duration-300">
+                    <div class="w-12 h-12 bg-alpha-navy rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-alpha-navy mb-4">Real-Time Analysis</h3>
+                    <p class="text-alpha-gray">
+                        Process SEC filings the moment they're published. Get insights before the market reacts.
+                    </p>
+                </div>
+                
+                <div class="feature-card p-8 rounded-2xl border border-gray-200 hover:shadow-xl transition-all duration-300">
+                    <div class="w-12 h-12 bg-alpha-gold rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-alpha-navy mb-4">AI-Powered Insights</h3>
+                    <p class="text-alpha-gray">
+                        17 advanced AI metrics analyze financial performance, risks, and opportunities with 95% accuracy.
+                    </p>
+                </div>
+                
+                <div class="feature-card p-8 rounded-2xl border border-gray-200 hover:shadow-xl transition-all duration-300">
+                    <div class="w-12 h-12 bg-alpha-navy rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-alpha-navy mb-4">Personalized Delivery</h3>
+                    <p class="text-alpha-gray">
+                        Custom newsletters tailored to your watchlist and investment strategy. Daily, weekly, or real-time.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 gradient-bg">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-4xl font-bold text-white mb-6">
+                Ready to Extract Alpha from SEC Filings?
+            </h2>
+            <p class="text-xl text-blue-100 mb-8">
+                Join thousands of professionals who trust AlphaSec Newsletter for their investment intelligence.
+            </p>
+            <button class="bg-alpha-gold text-alpha-dark px-8 py-4 rounded-lg font-semibold text-lg hover:bg-yellow-400 transition-colors glow-effect">
+                Start Your Free Trial
+            </button>
+            <div class="mt-6 text-blue-200">
+                No credit card required • 30-day free trial • Cancel anytime
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-alpha-dark text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <img src="/alphasec-logo.png" alt="AlphaSec Newsletter" class="h-8 w-8">
+                        <div class="text-lg font-bold">
+                            Alpha<span class="text-alpha-gold">SEC</span>
+                        </div>
+                    </div>
+                    <p class="text-gray-400">
+                        Extract alpha from SEC filings with AI-powered intelligence.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Product</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#features" class="hover:text-white transition-colors">Features</a></li>
+                        <li><a href="#pricing" class="hover:text-white transition-colors">Pricing</a></li>
+                        <li><a href="#api" class="hover:text-white transition-colors">API</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Company</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="/about.html" class="hover:text-white transition-colors">About</a></li>
+                        <li><a href="/contact.html" class="hover:text-white transition-colors">Contact</a></li>
+                        <li><a href="/careers.html" class="hover:text-white transition-colors">Careers</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Legal</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="/privacy-policy.html" class="hover:text-white transition-colors">Privacy Policy</a></li>
+                        <li><a href="/terms-of-service.html" class="hover:text-white transition-colors">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 AlphaSec Newsletter. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/enhanced-mobile-menu.js"></script>
+</body>
+</html>
+

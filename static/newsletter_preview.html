@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="/alphasec-styles.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlphaSec Newsletter - AI-Powered SEC Filing Intelligence</title>
+    <style>
+        /* Email-safe CSS */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: #f8fafc;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 700;
+        }
+        
+        .header p {
+            margin: 10px 0 0 0;
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .date-banner {
+            background-color: #1e293b;
+            color: white;
+            padding: 15px 20px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .content {
+            padding: 0;
+        }
+        
+        .section {
+            padding: 30px 20px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .section:last-child {
+            border-bottom: none;
+        }
+        
+        .section-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #1e293b;
+            margin: 0 0 20px 0;
+            display: flex;
+            align-items: center;
+        }
+        
+        .section-icon {
+            margin-right: 10px;
+            font-size: 24px;
+        }
+        
+        .filing-item {
+            background-color: #f8fafc;
+            border-left: 4px solid #3b82f6;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .filing-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+        
+        .company-name {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1e293b;
+            margin: 0;
+        }
+        
+        .filing-type {
+            background-color: #3b82f6;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .filing-summary {
+            color: #475569;
+            font-size: 14px;
+            margin: 10px 0;
+        }
+        
+        .key-points {
+            margin: 15px 0;
+        }
+        
+        .key-points ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+        
+        .key-points li {
+            color: #374151;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+        
+        .insight-item {
+            background-color: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 0 6px 6px 0;
+        }
+        
+        .insight-title {
+            font-weight: 600;
+            color: #92400e;
+            margin: 0 0 8px 0;
+            font-size: 16px;
+        }
+        
+        .insight-description {
+            color: #78350f;
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        .confidence-score {
+            background-color: #dcfce7;
+            color: #166534;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            float: right;
+        }
+        
+        .risk-item {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 0 6px 6px 0;
+        }
+        
+        .risk-high {
+            border-left-color: #ef4444;
+            background-color: #fef2f2;
+        }
+        
+        .risk-medium {
+            border-left-color: #f59e0b;
+            background-color: #fef3c7;
+        }
+        
+        .risk-low {
+            border-left-color: #10b981;
+            background-color: #ecfdf5;
+        }
+        
+        .risk-title {
+            font-weight: 600;
+            margin: 0 0 8px 0;
+            font-size: 16px;
+        }
+        
+        .risk-high .risk-title {
+            color: #dc2626;
+        }
+        
+        .risk-medium .risk-title {
+            color: #d97706;
+        }
+        
+        .risk-low .risk-title {
+            color: #059669;
+        }
+        
+        .risk-description {
+            font-size: 14px;
+            margin: 0 0 10px 0;
+        }
+        
+        .risk-high .risk-description {
+            color: #7f1d1d;
+        }
+        
+        .risk-medium .risk-description {
+            color: #78350f;
+        }
+        
+        .risk-low .risk-description {
+            color: #064e3b;
+        }
+        
+        .risk-score {
+            font-size: 12px;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 12px;
+            float: right;
+        }
+        
+        .cta-section {
+            background-color: #f1f5f9;
+            padding: 30px 20px;
+            text-align: center;
+        }
+        
+        .cta-button {
+            background-color: #3b82f6;
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            display: inline-block;
+            margin: 10px;
+        }
+        
+        .footer {
+            background-color: #1e293b;
+            color: #94a3b8;
+            padding: 30px 20px;
+            text-align: center;
+            font-size: 14px;
+        }
+        
+        .footer a {
+            color: #60a5fa;
+            text-decoration: none;
+        }
+        
+        .unsubscribe {
+            margin-top: 20px;
+            font-size: 12px;
+            color: #64748b;
+        }
+        
+        .stats-grid {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .stat-item {
+            flex: 1;
+        }
+        
+        .stat-number {
+            font-size: 24px;
+            font-weight: 700;
+            color: #3b82f6;
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        @media only screen and (max-width: 600px) {
+            .container {
+                width: 100% !important;
+            }
+            
+            .filing-header {
+                flex-direction: column;
+            }
+            
+            .filing-type {
+                margin-top: 10px;
+                align-self: flex-start;
+            }
+            
+            .stats-grid {
+                flex-direction: column;
+            }
+            
+            .stat-item {
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>📊 AlphaSec Newsletter</h1>
+            <p>AI-Powered SEC Filing Insights</p>
+        </div>
+        
+        <!-- Date Banner -->
+        <div class="date-banner">
+            Tuesday, September 10, 2025 • Daily Market Intelligence Report
+        </div>
+        
+        <!-- Content -->
+        <div class="content">
+            <!-- Market Summary -->
+            <div class="section">
+                <h2 class="section-title">
+                    <span class="section-icon">📈</span>
+                    Today's Market Summary
+                </h2>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-number">47</span>
+                        <span class="stat-label">New Filings</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">23</span>
+                        <span class="stat-label">Companies Analyzed</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">156</span>
+                        <span class="stat-label">AI Insights</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">8</span>
+                        <span class="stat-label">Risk Alerts</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Recent SEC Filings -->
+            <div class="section">
+                <h2 class="section-title">
+                    <span class="section-icon">📋</span>
+                    Key SEC Filings
+                </h2>
+                
+                <div class="filing-item">
+                    <div class="filing-header">
+                        <h3 class="company-name">Apple Inc. (AAPL)</h3>
+                        <span class="filing-type">10-Q</span>
+                    </div>
+                    <p class="filing-summary">Apple filed its quarterly report showing strong iPhone 15 sales and continued growth in Services revenue, with total revenue of $89.5 billion for Q3 2025.</p>
+                    <div class="key-points">
+                        <strong>Key Points:</strong>
+                        <ul>
+                            <li>iPhone revenue increased 12% YoY to $51.3 billion</li>
+                            <li>Services revenue reached record $24.2 billion (+16% YoY)</li>
+                            <li>Gross margin improved to 45.2% from 43.1% last year</li>
+                            <li>Cash position remains strong at $162 billion</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="filing-item">
+                    <div class="filing-header">
+                        <h3 class="company-name">Microsoft Corporation (MSFT)</h3>
+                        <span class="filing-type">8-K</span>
+                    </div>
+                    <p class="filing-summary">Microsoft announced a major AI partnership and reported preliminary Q3 results showing accelerated cloud growth driven by AI services adoption.</p>
+                    <div class="key-points">
+                        <strong>Key Points:</strong>
+                        <ul>
+                            <li>Azure revenue grew 31% YoY, with AI services contributing 8 percentage points</li>
+                            <li>Microsoft 365 Commercial revenue increased 15% YoY</li>
+                            <li>New $10 billion AI infrastructure investment announced</li>
+                            <li>Copilot adoption exceeds 1 million paid seats</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="filing-item">
+                    <div class="filing-header">
+                        <h3 class="company-name">Tesla Inc. (TSLA)</h3>
+                        <span class="filing-type">10-K</span>
+                    </div>
+                    <p class="filing-summary">Tesla's annual report reveals record vehicle deliveries and significant progress in autonomous driving technology, with FSD Beta now available in 15 countries.</p>
+                    <div class="key-points">
+                        <strong>Key Points:</strong>
+                        <ul>
+                            <li>Delivered 2.3 million vehicles in 2024 (+38% YoY)</li>
+                            <li>Energy storage deployments increased 125% to 14.7 GWh</li>
+                            <li>Automotive gross margin improved to 21.3%</li>
+                            <li>Supercharger network expanded to 60,000+ connectors globally</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="filing-item">
+                    <div class="filing-header">
+                        <h3 class="company-name">Netflix Inc. (NFLX)</h3>
+                        <span class="filing-type">DEF 14A</span>
+                    </div>
+                    <p class="filing-summary">Netflix filed its proxy statement revealing executive compensation changes and board composition updates ahead of the annual shareholder meeting.</p>
+                    <div class="key-points">
+                        <strong>Key Points:</strong>
+                        <ul>
+                            <li>CEO compensation increased 12% to $40.8M with strong performance metrics</li>
+                            <li>Two new independent directors appointed to strengthen board oversight</li>
+                            <li>Say-on-pay proposal received 94% shareholder support</li>
+                            <li>Enhanced ESG reporting and diversity initiatives outlined</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="filing-item">
+                    <div class="filing-header">
+                        <h3 class="company-name">Palantir Technologies (PLTR)</h3>
+                        <span class="filing-type">4</span>
+                    </div>
+                    <p class="filing-summary">Multiple insider purchases by executives and board members totaling $2.3M, signaling confidence in the company's AI platform growth prospects.</p>
+                    <div class="key-points">
+                        <strong>Key Points:</strong>
+                        <ul>
+                            <li>CEO purchased additional 150,000 shares at average price of $15.20</li>
+                            <li>Three board members increased their holdings by 25-40%</li>
+                            <li>Transactions occurred ahead of major government contract announcements</li>
+                            <li>Total insider ownership now exceeds 8% of outstanding shares</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="filing-item">
+                    <div class="filing-header">
+                        <h3 class="company-name">Rivian Automotive (RIVN)</h3>
+                        <span class="filing-type">13D</span>
+                    </div>
+                    <p class="filing-summary">Prominent activist investor disclosed 6.2% stake in Rivian with intention to push for operational improvements and cost reduction initiatives.</p>
+                    <div class="key-points">
+                        <strong>Key Points:</strong>
+                        <ul>
+                            <li>Acquired 47.8 million shares representing 6.2% ownership</li>
+                            <li>Stated purpose includes improving manufacturing efficiency</li>
+                            <li>Seeking board representation and strategic review</li>
+                            <li>Proposed cost reduction target of $2B over 18 months</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- AI Insights -->
+            <div class="section">
+                <h2 class="section-title">
+                    <span class="section-icon">🤖</span>
+                    AI-Powered Insights
+                </h2>
+                
+                <div class="insight-item">
+                    <h4 class="insight-title">
+                        Tech Sector Earnings Quality Acceleration
+                        <span class="confidence-score">94% confidence</span>
+                    </h4>
+                    <p class="insight-description">Analysis of recent filings shows improving earnings quality across major tech companies, with stronger cash flow conversion and reduced one-time adjustments compared to previous quarters.</p>
+                </div>
+                
+                <div class="insight-item">
+                    <h4 class="insight-title">
+                        AI Investment Theme Strengthening
+                        <span class="confidence-score">91% confidence</span>
+                    </h4>
+                    <p class="insight-description">Multiple companies are significantly increasing AI-related capital expenditures and R&D spending, indicating a sustained investment cycle that could drive long-term growth.</p>
+                </div>
+                
+                <div class="insight-item">
+                    <h4 class="insight-title">
+                        Supply Chain Resilience Improvements
+                        <span class="confidence-score">87% confidence</span>
+                    </h4>
+                    <p class="insight-description">Manufacturing companies are reporting reduced supply chain risks and improved inventory management, suggesting better operational efficiency and margin stability.</p>
+                </div>
+                
+                <div class="insight-item">
+                    <h4 class="insight-title">
+                        ESG Disclosure Enhancement Trend
+                        <span class="confidence-score">89% confidence</span>
+                    </h4>
+                    <p class="insight-description">Companies are providing more detailed ESG metrics and sustainability targets in their filings, indicating preparation for upcoming regulatory requirements and investor demands.</p>
+                </div>
+                
+                <div class="insight-item">
+                    <h4 class="insight-title">
+                        Executive Compensation Alignment Improving
+                        <span class="confidence-score">92% confidence</span>
+                    </h4>
+                    <p class="insight-description">Analysis of proxy statements shows stronger correlation between CEO pay and company performance, with enhanced disclosure of performance metrics and shareholder feedback integration.</p>
+                </div>
+                
+                <div class="insight-item">
+                    <h4 class="insight-title">
+                        Insider Buying Signals Confidence
+                        <span class="confidence-score">88% confidence</span>
+                    </h4>
+                    <p class="insight-description">Significant increase in insider purchasing activity across multiple sectors, with executives and board members increasing their holdings ahead of potential positive catalysts.</p>
+                </div>
+                
+                <div class="insight-item">
+                    <h4 class="insight-title">
+                        Activist Investor Activity Intensifying
+                        <span class="confidence-score">91% confidence</span>
+                    </h4>
+                    <p class="insight-description">Schedule 13D filings show increased activist investor engagement, with focus on operational efficiency improvements and strategic alternatives in underperforming companies.</p>
+                </div>
+            </div>
+            
+            <!-- Risk Assessment -->
+            <div class="section">
+                <h2 class="section-title">
+                    <span class="section-icon">⚠️</span>
+                    Risk Assessment
+                </h2>
+                
+                <div class="risk-item risk-low">
+                    <h4 class="risk-title">
+                        Apple Inc. - Value Investing Perspective
+                        <span class="risk-score">Risk: 23/100</span>
+                    </h4>
+                    <p class="risk-description">Strong balance sheet with $162B cash, consistent dividend growth, and reasonable P/E ratio of 28.5x. Services revenue provides recurring income stability.</p>
+                </div>
+                
+                <div class="risk-item risk-medium">
+                    <h4 class="risk-title">
+                        Tesla Inc. - Growth Investing Perspective
+                        <span class="risk-score">Risk: 58/100</span>
+                    </h4>
+                    <p class="risk-description">High growth potential in EVs and energy storage, but faces increased competition and regulatory challenges. Valuation remains elevated relative to traditional auto metrics.</p>
+                </div>
+                
+                <div class="risk-item risk-high">
+                    <h4 class="risk-title">
+                        Netflix Inc. - Technical Analysis Perspective
+                        <span class="risk-score">Risk: 74/100</span>
+                    </h4>
+                    <p class="risk-description">Stock showing bearish technical patterns with RSI indicating overbought conditions. Support levels at $420 may be tested if streaming growth concerns persist.</p>
+                </div>
+                
+                <div class="risk-item risk-low">
+                    <h4 class="risk-title">
+                        Microsoft Corporation - Risk Management Perspective
+                        <span class="risk-score">Risk: 31/100</span>
+                    </h4>
+                    <p class="risk-description">Diversified revenue streams, strong competitive moats in enterprise software, and leading position in cloud computing provide downside protection.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Call to Action -->
+        <div class="cta-section">
+            <h3>Want More Detailed Analysis?</h3>
+            <p>Access your personalized dashboard for comprehensive insights and real-time alerts.</p>
+            <a href="https://5001-i6puzfb7r45qrw1t1h97o-eca660cf.manus.computer/dashboard.html" class="cta-button">View Full Dashboard</a>
+            <a href="https://5001-i6puzfb7r45qrw1t1h97o-eca660cf.manus.computer/watchlists" class="cta-button">Manage Watchlist</a>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <p><strong>AlphaSec Newsletter</strong> - AI-Powered SEC Filing Intelligence</p>
+            <p>
+                <a href="https://5001-i6puzfb7r45qrw1t1h97o-eca660cf.manus.computer">Visit Website</a> | 
+                <a href="https://5001-i6puzfb7r45qrw1t1h97o-eca660cf.manus.computer/help-center.html">Help Center</a> | 
+                <a href="https://5001-i6puzfb7r45qrw1t1h97o-eca660cf.manus.computer/settings">Email Preferences</a>
+            </p>
+            <div class="unsubscribe">
+                <p>You're receiving this because you subscribed to AlphaSec Newsletter insights.</p>
+                <p><a href="#unsubscribe">Unsubscribe</a> | <a href="#preferences">Update Preferences</a></p>
+            </div>
+        </div>
+    </div>
+<script src="/enhanced-mobile-menu.js"></script>
+</body>
+</html>
+

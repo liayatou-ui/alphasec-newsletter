@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="/alphasec-styles.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlphaSec Newsletter - AI-Powered SEC Filing Intelligence</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-slate-50 to-blue-50 min-h-screen">
+    <div class="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-md w-full space-y-8">
+            <!-- Header -->
+            <div class="text-center">
+                <div class="flex justify-center mb-6">
+                    <div class="w-12 h-12 bg-alpha-navy rounded-lg flex items-center justify-center">
+                        <span class="text-white font-bold text-lg">📊</span>
+                    </div>
+                </div>
+                <h2 class="text-3xl font-bold text-slate-900 mb-2">Get Free Access</h2>
+                <p class="text-slate-600">Join thousands getting AI-powered SEC insights - completely free</p>
+            </div>
+
+            <!-- Sign Up Form -->
+            <div class="bg-white rounded-2xl shadow-xl p-8">
+                <form id="signupForm" class="space-y-6">
+                    <div id="errorMessage" class="hidden bg-red-50 border border-red-200 rounded-lg p-4">
+                        <div class="flex items-center">
+                            <span class="text-red-600 mr-2">⚠️</span>
+                            <span class="text-red-800" id="errorText"></span>
+                        </div>
+                    </div>
+
+                    <div id="successMessage" class="hidden bg-green-50 border border-green-200 rounded-lg p-4">
+                        <div class="flex items-center">
+                            <span class="text-green-600 mr-2">✅</span>
+                            <span class="text-green-800" id="successText"></span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="name" class="block text-sm font-medium text-slate-700 mb-2">Full Name</label>
+                        <input 
+                            id="name" 
+                            name="name" 
+                            type="text" 
+                            required 
+                            class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+                            placeholder="Enter your full name"
+                        >
+                    </div>
+
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-slate-700 mb-2">Email address</label>
+                        <input 
+                            id="email" 
+                            name="email" 
+                            type="email" 
+                            autocomplete="email" 
+                            required 
+                            class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+                            placeholder="Enter your email"
+                        >
+                    </div>
+
+                    <div>
+                        <label for="company" class="block text-sm font-medium text-slate-700 mb-2">Company (Optional)</label>
+                        <input 
+                            id="company" 
+                            name="company" 
+                            type="text" 
+                            class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+                            placeholder="Enter your company name"
+                        >
+                    </div>
+
+                    <div>
+                        <label for="password" class="block text-sm font-medium text-slate-700 mb-2">Password</label>
+                        <div class="relative">
+                            <input 
+                                id="password" 
+                                name="password" 
+                                type="password" 
+                                autocomplete="new-password" 
+                                required 
+                                class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors pr-12"
+                                placeholder="Create a password"
+                            >
+                            <button 
+                                type="button" 
+                                id="togglePassword" 
+                                class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600"
+                            >
+                                <span id="eyeIcon">👁️</span>
+                            </button>
+                        </div>
+                        <div class="mt-2 text-sm text-slate-600">
+                            <p>Password must contain:</p>
+                            <ul class="list-disc list-inside mt-1 space-y-1">
+                                <li id="length-check" class="text-red-500">At least 8 characters</li>
+                                <li id="uppercase-check" class="text-red-500">One uppercase letter</li>
+                                <li id="lowercase-check" class="text-red-500">One lowercase letter</li>
+                                <li id="number-check" class="text-red-500">One number</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="confirmPassword" class="block text-sm font-medium text-slate-700 mb-2">Confirm Password</label>
+                        <input 
+                            id="confirmPassword" 
+                            name="confirmPassword" 
+                            type="password" 
+                            autocomplete="new-password" 
+                            required 
+                            class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+                            placeholder="Confirm your password"
+                        >
+                    </div>
+
+                    <div class="flex items-start">
+                        <div class="flex items-center h-5">
+                            <input 
+                                id="terms" 
+                                name="terms" 
+                                type="checkbox" 
+                                required
+                                class="h-4 w-4 text-alpha-navy focus:ring-blue-500 border-slate-300 rounded"
+                            >
+                        </div>
+                        <div class="ml-3 text-sm">
+                            <label for="terms" class="text-slate-700">
+                                I agree to the 
+                                <a href="/terms-of-service.html" target="_blank" class="text-alpha-navy hover:text-blue-500">Terms of Service</a> 
+                                and 
+                                <a href="/privacy-policy.html" target="_blank" class="text-alpha-navy hover:text-blue-500">Privacy Policy</a>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div>
+                        <button 
+                            type="submit" 
+                            id="signupButton"
+                            class="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-alpha-navy hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                        >
+                            <span id="signupButtonText">Get Free Access</span>
+                            <span id="signupSpinner" class="hidden ml-2">
+                                <svg class="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                </svg>
+                            </span>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Social Sign Up Options -->
+                <div class="mt-6">
+                    <div class="relative">
+                        <div class="absolute inset-0 flex items-center">
+                            <div class="w-full border-t border-slate-300"></div>
+                        </div>
+                        <div class="relative flex justify-center text-sm">
+                            <span class="px-2 bg-white text-slate-500">Or sign up with</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 grid grid-cols-2 gap-3">
+                        <button 
+                            type="button" 
+                            id="googleSignup"
+                            class="w-full inline-flex justify-center py-3 px-4 border border-slate-300 rounded-lg shadow-sm bg-white text-sm font-medium text-slate-700 hover:bg-slate-50 transition-colors"
+                        >
+                            <span class="mr-2">🔍</span>
+                            Google
+                        </button>
+
+                        <button 
+                            type="button" 
+                            id="microsoftSignup"
+                            class="w-full inline-flex justify-center py-3 px-4 border border-slate-300 rounded-lg shadow-sm bg-white text-sm font-medium text-slate-700 hover:bg-slate-50 transition-colors"
+                        >
+                            <span class="mr-2">🏢</span>
+                            Microsoft
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Login Link -->
+                <div class="mt-6 text-center">
+                    <p class="text-sm text-slate-600">
+                        Already have an account? 
+                        <a href="/login.html" class="font-medium text-alpha-navy hover:text-blue-500 transition-colors">
+                            Sign in
+                        </a>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Back to Home -->
+            <div class="text-center">
+                <a href="/" class="text-sm text-slate-600 hover:text-slate-900 transition-colors">
+                    ← Back to AlphaSec Newsletter
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const signupForm = document.getElementById('signupForm');
+        const nameInput = document.getElementById('name');
+        const emailInput = document.getElementById('email');
+        const companyInput = document.getElementById('company');
+        const passwordInput = document.getElementById('password');
+        const confirmPasswordInput = document.getElementById('confirmPassword');
+        const togglePasswordBtn = document.getElementById('togglePassword');
+        const eyeIcon = document.getElementById('eyeIcon');
+        const signupButton = document.getElementById('signupButton');
+        const signupButtonText = document.getElementById('signupButtonText');
+        const signupSpinner = document.getElementById('signupSpinner');
+        const errorMessage = document.getElementById('errorMessage');
+        const successMessage = document.getElementById('successMessage');
+        const errorText = document.getElementById('errorText');
+        const successText = document.getElementById('successText');
+        const termsCheckbox = document.getElementById('terms');
+
+        // Password validation elements
+        const lengthCheck = document.getElementById('length-check');
+        const uppercaseCheck = document.getElementById('uppercase-check');
+        const lowercaseCheck = document.getElementById('lowercase-check');
+        const numberCheck = document.getElementById('number-check');
+
+        // Toggle password visibility
+        togglePasswordBtn.addEventListener('click', function() {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            eyeIcon.textContent = type === 'password' ? '👁️' : '🙈';
+        });
+
+        // Password validation
+        function validatePassword(password) {
+            const checks = {
+                length: password.length >= 8,
+                uppercase: /[A-Z]/.test(password),
+                lowercase: /[a-z]/.test(password),
+                number: /\d/.test(password)
+            };
+
+            // Update visual indicators
+            lengthCheck.className = checks.length ? 'text-green-500' : 'text-red-500';
+            uppercaseCheck.className = checks.uppercase ? 'text-green-500' : 'text-red-500';
+            lowercaseCheck.className = checks.lowercase ? 'text-green-500' : 'text-red-500';
+            numberCheck.className = checks.number ? 'text-green-500' : 'text-red-500';
+
+            return Object.values(checks).every(check => check);
+        }
+
+        // Real-time password validation
+        passwordInput.addEventListener('input', function() {
+            validatePassword(this.value);
+            validateForm();
+        });
+
+        // Confirm password validation
+        confirmPasswordInput.addEventListener('input', function() {
+            validateForm();
+        });
+
+        // Form validation
+        function validateForm() {
+            const isPasswordValid = validatePassword(passwordInput.value);
+            const doPasswordsMatch = passwordInput.value === confirmPasswordInput.value;
+            const areFieldsFilled = nameInput.value && emailInput.value && passwordInput.value && confirmPasswordInput.value;
+            const isTermsAccepted = termsCheckbox.checked;
+
+            const isFormValid = isPasswordValid && doPasswordsMatch && areFieldsFilled && isTermsAccepted;
+            
+            signupButton.disabled = !isFormValid;
+            
+            // Show password mismatch error
+            if (confirmPasswordInput.value && !doPasswordsMatch) {
+                confirmPasswordInput.classList.add('border-red-500');
+            } else {
+                confirmPasswordInput.classList.remove('border-red-500');
+            }
+        }
+
+        // Add event listeners for form validation
+        [nameInput, emailInput, confirmPasswordInput, termsCheckbox].forEach(input => {
+            input.addEventListener('input', validateForm);
+            input.addEventListener('change', validateForm);
+        });
+
+        // Show/hide messages
+        function showError(message) {
+            errorText.textContent = message;
+            errorMessage.classList.remove('hidden');
+            successMessage.classList.add('hidden');
+        }
+
+        function showSuccess(message) {
+            successText.textContent = message;
+            successMessage.classList.remove('hidden');
+            errorMessage.classList.add('hidden');
+        }
+
+        function hideMessages() {
+            errorMessage.classList.add('hidden');
+            successMessage.classList.add('hidden');
+        }
+
+        // Loading state
+        function setLoading(loading) {
+            if (loading) {
+                signupButtonText.textContent = 'Creating account...';
+                signupSpinner.classList.remove('hidden');
+                signupButton.disabled = true;
+                signupButton.classList.add('opacity-75');
+            } else {
+                signupButtonText.textContent = 'Get Free Access';
+                signupSpinner.classList.add('hidden');
+                validateForm(); // Re-enable based on form validity
+                signupButton.classList.remove('opacity-75');
+            }
+        }
+
+        // Sign up form submission
+        signupForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            hideMessages();
+            setLoading(true);
+
+            const name = nameInput.value.trim();
+            const email = emailInput.value.trim();
+            const company = companyInput.value.trim();
+            const password = passwordInput.value;
+            const confirmPassword = confirmPasswordInput.value;
+
+            // Client-side validation
+            if (password !== confirmPassword) {
+                showError('Passwords do not match.');
+                setLoading(false);
+                return;
+            }
+
+            if (!validatePassword(password)) {
+                showError('Password does not meet requirements.');
+                setLoading(false);
+                return;
+            }
+
+            if (!termsCheckbox.checked) {
+                showError('You must agree to the Terms of Service and Privacy Policy.');
+                setLoading(false);
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/auth/register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        name: name,
+                        email: email,
+                        company: company,
+                        password: password
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    showSuccess('Account created successfully! Redirecting to dashboard...');
+                    
+                    // Store authentication token
+                    if (data.token) {
+                        localStorage.setItem('authToken', data.token);
+                    }
+
+                    // Redirect to dashboard after short delay
+                    setTimeout(() => {
+                        window.location.href = '/dashboard.html';
+                    }, 1500);
+                } else {
+                    showError(data.message || 'Registration failed. Please try again.');
+                }
+            } catch (error) {
+                console.error('Registration error:', error);
+                showError('Network error. Please try again.');
+            } finally {
+                setLoading(false);
+            }
+        });
+
+        // Social signup handlers
+        document.getElementById('googleSignup').addEventListener('click', function() {
+            window.location.href = '/api/auth/google';
+        });
+
+        document.getElementById('microsoftSignup').addEventListener('click', function() {
+            window.location.href = '/api/auth/microsoft';
+        });
+
+        // Check if user is already logged in
+        window.addEventListener('load', function() {
+            const token = localStorage.getItem('authToken');
+            if (token) {
+                // Verify token with backend
+                fetch('/api/auth/verify', {
+                    method: 'GET',
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                })
+                .then(response => {
+                    if (response.ok) {
+                        // User is already logged in, redirect to dashboard
+                        window.location.href = '/dashboard.html';
+                    } else {
+                        // Token is invalid, remove it
+                        localStorage.removeItem('authToken');
+                    }
+                })
+                .catch(error => {
+                    console.error('Token verification error:', error);
+                    localStorage.removeItem('authToken');
+                });
+            }
+        });
+
+        // Initial form validation
+        validateForm();
+    </script>
+<script src="/enhanced-mobile-menu.js"></script>
+</body>
+</html>
+

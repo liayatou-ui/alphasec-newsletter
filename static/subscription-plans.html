@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="/alphasec-styles.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlphaSec Newsletter - AI-Powered SEC Filing Intelligence</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .plans-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            padding: 40px;
+        }
+
+        .plan-card {
+            border: 2px solid #e5e7eb;
+            border-radius: 16px;
+            padding: 30px;
+            position: relative;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .plan-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .plan-card.popular {
+            border-color: #4f46e5;
+            transform: scale(1.05);
+        }
+
+        .plan-card.popular::before {
+            content: "Most Popular";
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #4f46e5;
+            color: white;
+            padding: 6px 20px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .plan-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .plan-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 10px;
+        }
+
+        .plan-price {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #4f46e5;
+            margin-bottom: 5px;
+        }
+
+        .plan-price span {
+            font-size: 1rem;
+            color: #6b7280;
+        }
+
+        .plan-description {
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+
+        .features-section {
+            margin-bottom: 30px;
+        }
+
+        .features-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .features-title::before {
+            content: "⚡";
+            margin-right: 8px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            padding: 8px;
+            border-radius: 8px;
+            transition: background 0.2s ease;
+        }
+
+        .feature-item:hover {
+            background: #f9fafb;
+        }
+
+        .feature-item::before {
+            content: "✓";
+            color: #10b981;
+            font-weight: bold;
+            margin-right: 12px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .ai-insights-section {
+            margin-bottom: 30px;
+        }
+
+        .ai-insights-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .ai-insights-title::before {
+            content: "🤖";
+            margin-right: 8px;
+        }
+
+        .insight-selector {
+            display: grid;
+            gap: 8px;
+            max-height: 200px;
+            overflow-y: auto;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 15px;
+        }
+
+        .insight-item {
+            display: flex;
+            align-items: center;
+            padding: 8px;
+            border-radius: 6px;
+            transition: background 0.2s ease;
+        }
+
+        .insight-item:hover {
+            background: #f3f4f6;
+        }
+
+        .insight-checkbox {
+            margin-right: 10px;
+            width: 16px;
+            height: 16px;
+        }
+
+        .insight-label {
+            font-size: 0.9rem;
+            color: #374151;
+            cursor: pointer;
+        }
+
+        .insight-description {
+            font-size: 0.8rem;
+            color: #6b7280;
+            margin-left: 26px;
+            margin-top: 2px;
+        }
+
+        .company-selector {
+            margin-bottom: 20px;
+        }
+
+        .company-input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+
+        .company-count {
+            text-align: center;
+            margin: 10px 0;
+            font-size: 0.9rem;
+            color: #6b7280;
+        }
+
+        .price-calculator {
+            background: #f9fafb;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        .price-breakdown {
+            font-size: 0.9rem;
+            color: #374151;
+            margin-bottom: 8px;
+        }
+
+        .total-price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #4f46e5;
+            text-align: center;
+            border-top: 1px solid #e5e7eb;
+            padding-top: 10px;
+        }
+
+        .cta-button {
+            width: 100%;
+            background: #4f46e5;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .cta-button:hover {
+            background: #4338ca;
+        }
+
+        .cta-button.secondary {
+            background: #6b7280;
+        }
+
+        .cta-button.secondary:hover {
+            background: #4b5563;
+        }
+
+        .features-comparison {
+            margin-top: 60px;
+            padding: 40px;
+            background: #f9fafb;
+        }
+
+        .comparison-title {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 30px;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .comparison-table th {
+            background: #4f46e5;
+            color: white;
+            font-weight: 600;
+        }
+
+        .comparison-table tr:hover {
+            background: #f9fafb;
+        }
+
+        .check-mark {
+            color: #10b981;
+            font-size: 1.2rem;
+        }
+
+        .x-mark {
+            color: #ef4444;
+            font-size: 1.2rem;
+        }
+
+        @media (max-width: 768px) {
+            .plans-container {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+            
+            .plan-card.popular {
+                transform: none;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Choose Your Perfect Plan</h1>
+            <p>Customize your AlphaSec Newsletter experience with flexible pricing and feature selection</p>
+        </div>
+
+        <div class="plans-container">
+            <!-- Starter Plan -->
+            <div class="plan-card">
+                <div class="plan-header">
+                    <div class="plan-name">Starter</div>
+                    <div class="plan-price">$29<span>/month</span></div>
+                    <div class="plan-description">Perfect for individual investors</div>
+                </div>
+
+                <div class="features-section">
+                    <div class="features-title">Core Features</div>
+                    <div class="feature-item">Up to 5 companies in watchlist</div>
+                    <div class="feature-item">Weekly newsletter delivery</div>
+                    <div class="feature-item">Basic SEC filing alerts</div>
+                    <div class="feature-item">Email support</div>
+                </div>
+
+                <div class="ai-insights-section">
+                    <div class="ai-insights-title">AI Insights (Choose 3)</div>
+                    <div class="insight-selector" id="starter-insights">
+                        <div class="insight-item">
+                            <input type="checkbox" class="insight-checkbox" id="starter-financial" checked disabled>
+                            <label class="insight-label" for="starter-financial">Financial Performance Analysis</label>
+                        </div>
+                        <div class="insight-description">Revenue, profitability, and cash flow analysis</div>
+                        
+                        <div class="insight-item">
+                            <input type="checkbox" class="insight-checkbox" id="starter-risk" checked disabled>
+                            <label class="insight-label" for="starter-risk">Risk Factor Assessment</label>
+                        </div>
+                        <div class="insight-description">Comprehensive risk evaluation</div>
+                        
+                        <div class="insight-item">
+                            <input type="checkbox" class="insight-checkbox" id="starter-management">
+                            <label class="insight-label" for="starter-management">Management Discussion Analysis</label>
+                        </div>
+                        <div class="insight-description">NLP analysis of management commentary</div>
+                        
+                        <div class="insight-item">
+                            <input type="checkbox" class="insight-checkbox" id="starter-competitive">
+                            <label class="insight-label" for="starter-competitive">Competitive Position Evaluation</label>
+                        </div>
+                        <div class="insight-description">Market positioning and advantages</div>
+                        
+                        <div class="insight-item">
+                            <input type="checkbox" class="insight-checkbox" id="starter-esg">
+                            <label class="insight-label" for="starter-esg">ESG Analysis</label>
+                        </div>
+                        <div class="insight-description">Environmental, social, governance metrics</div>
+                    </div>
+                </div>
+
+                <div class="company-selector">
+                    <input type="number" class="company-input" value="5" max="5" min="1" id="starter-companies">
+                    <div class="company-count">Companies in watchlist: <span id="starter-count">5</span></div>
+                </div>
+
+                <div class="price-calculator">
+                    <div class="price-breakdown">Platform access: $19/month</div>
+                    <div class="price-breakdown">5 companies × $2: $10/month</div>
+                    <div class="price-breakdown">3 AI insights × $3: $9/month</div>
+                    <div class="price-breakdown">Starter discount: -$9/month</div>
+                    <div class="total-price">Total: $29/month</div>
+                </div>
+
+                <button class="cta-button">Get Free Access</button>
+            </div>
+
+            <!-- Professional Plan -->
+            <div class="plan-card popular">
+                <div class="plan-header">
+                    <div class="plan-name">Professional</div>
+                    <div class="plan-price">$79<span>/month</span></div>
+                    <div class="plan-description">Ideal for financial advisors and analysts</div>
+                </div>
+
+                <div class="features-section">
+                    <div class="features-title">Enhanced Features</div>
+                    <div class="feature-item">Up to 25 companies in watchlist</div>
+                    <div class="feature-item">Daily newsletter delivery</div>
+                    <div class="feature-item">Advanced SEC filing alerts</div>
+                    <div class="feature-item">Correlation analysis</div>
+                    <div class="feature-item">Export capabilities (PDF, Excel)</div>
+                    <div class="feature-item">Phone and email support</div>
+                </div>
+
+                <div class="ai-insights-section">
+                    <div class="ai-insights-title">AI Insights (Choose 8)</div>
+                    <div class="insight-selector" id="professional-insights">
+                        <div class="insight-item">
+                            <input type="checkbox" class="insight-checkbox" id="pro-financial" checked disabled>
+                            <label class="insight-label" for="pro-financial">Financial Performance Analysis</label>
+                        </div>
+                        
+                        <div class="insight-item">
+                            <input type="checkbox" class="insight-checkbox" id="pro-risk" checked disabled>
+                            <label class="insight-label" for="pro-risk">Risk Factor Assessment</label>
+                        </div>
+                        
+                        <div class="insight-item">
+                            <input type="checkbox" class="insight-checkbox" id="pro-management" checked>
+                            <label class="insight-label" for="pro-management">Management Discussion Analysis</label>
+                        </div>
+                        
+                        <div class="insight-item">
+                            <input type="checkbox" class="insight-checkbox" id="pro-competitive" checked>
+                            <label class="insight-label" for="pro-competitive">Competitive Position Evaluation</label>
+                        </div>
+                        
+                        <div class="insight-item">
+                            <input type="checkbox" class="insight-checkbox" id="pro-esg" checked>
+                            <label class="insight-label" for="pro-esg">ESG Analysis</label>
+                        </div>
+                        
+                        <div class="insight-item">
+                            <input type="checkbox" class="insight-checkbox" id="pro-sentiment" checked>
+                            <label class="insight-label" for="pro-sentiment">Market Sentiment Analysis</label>
+                        </div>
+                        
+                        <div class="insight-item">
+                            <input type="checkbox" class="insight-checkbox" id="pro-regulatory">
+                            <label class="insight-label" for="pro-regulatory">Regulatory Compliance Assessment</label>
+                        </div>
+                        
+                        <div class="insight-item">
+                            <input type="checkbox" class="insight-checkbox" id="pro-growth" checked>
+                            <label class="insight-label" for="pro-growth">Growth Opportunity Identification</label>
+                        </div>
+                        
+                        <div class="insight-item">
+                            <input type="checkbox" class="insight-checkbox" id="pro-operational" checked>
+                            <label class="insight-label" for="pro-operational">Operational Efficiency Analysis</label>
+                        </div>
+                        
+                        <div class="insight-item">
+                            <input type="checkbox" class="insight-checkbox" id="pro-strategic">
+                            <label class="insight-label" for="pro-strategic">Strategic Initiative Evaluation</label>
+                        </div>
+                        
+                        <div class="insight-item">
+                            <input type="checkbox" class="insight-checkbox" id="pro-insider">
+                            <label class="insight-label" for="pro-insider">Insider Trading Activity Analysis</label>
+                        </div>
+                        
+                        <div class="insight-item">
+                            <input type="checkbox" class="insight-checkbox" id="pro-earnings">
+                            <label class="insight-label" for="pro-earnings">Earnings Quality Assessment</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="company-selector">
+                    <input type="number" class="company-input" value="25" max="25" min="1" id="professional-companies">
+                    <div class="company-count">Companies in watchlist: <span id="professional-count">25</span></div>
+                </div>
+
+                <div class="price-calculator">
+                    <div class="price-breakdown">Platform access: $19/month</div>
+                    <div class="price-breakdown">25 companies × $1.50: $37.50/month</div>
+                    <div class="price-breakdown">8 AI insights × $2: $16/month</div>
+                    <div class="price-breakdown">Advanced features: $15/month</div>
+                    <div class="price-breakdown">Professional discount: -$8.50/month</div>
+                    <div class="total-price">Total: $79/month</div>
+                </div>
+
+                <button class="cta-button">Get Free Access</button>
+            </div>
+
+            <!-- Enterprise Plan -->
+            <div class="plan-card">
+                <div class="plan-header">
+                    <div class="plan-name">Enterprise</div>
+                    <div class="plan-price">$199<span>/month</span></div>
+                    <div class="plan-description">Designed for investment firms</div>
+                </div>
+
+                <div class="features-section">
+                    <div class="features-title">Premium Features</div>
+                    <div class="feature-item">Up to 100 companies in watchlist</div>
+                    <div class="feature-item">Real-time newsletter delivery</div>
+                    <div class="feature-item">Complete SEC filing suite</div>
+                    <div class="feature-item">Full correlation analysis</div>
+                    <div class="feature-item">Predictive indicators</div>
+                    <div class="feature-item">Sector comparison</div>
+                    <div class="feature-item">API access (1,000 calls/month)</div>
+                    <div class="feature-item">Priority support</div>
+                    <div class="feature-item">Custom branding</div>
+                    <div class="feature-item">Team collaboration (10 users)</div>
+                </div>
+
+                <div class="ai-insights-section">
+                    <div class="ai-insights-title">All 17 AI Insights Included</div>
+                    <div style="text-align: center; padding: 20px; color: #10b981; font-weight: 600;">
+                        ✓ Complete AI Analysis Suite
+                    </div>
+                </div>
+
+                <div class="company-selector">
+                    <input type="number" class="company-input" value="100" max="100" min="1" id="enterprise-companies">
+                    <div class="company-count">Companies in watchlist: <span id="enterprise-count">100</span></div>
+                </div>
+
+                <div class="price-calculator">
+                    <div class="price-breakdown">Platform access: $19/month</div>
+                    <div class="price-breakdown">100 companies × $1: $100/month</div>
+                    <div class="price-breakdown">All 17 AI insights: Included</div>
+                    <div class="price-breakdown">Premium features: $50/month</div>
+                    <div class="price-breakdown">Enterprise discount: -$30/month</div>
+                    <div class="total-price">Total: $199/month</div>
+                </div>
+
+                <button class="cta-button">Contact Sales</button>
+            </div>
+
+            <!-- Custom Enterprise Plan -->
+            <div class="plan-card">
+                <div class="plan-header">
+                    <div class="plan-name">Custom Enterprise</div>
+                    <div class="plan-price">Custom<span> pricing</span></div>
+                    <div class="plan-description">For large institutions</div>
+                </div>
+
+                <div class="features-section">
+                    <div class="features-title">Ultimate Features</div>
+                    <div class="feature-item">Unlimited companies</div>
+                    <div class="feature-item">All features included</div>
+                    <div class="feature-item">Custom AI insights development</div>
+                    <div class="feature-item">Unlimited API access</div>
+                    <div class="feature-item">White-label solution</div>
+                    <div class="feature-item">Custom integrations</div>
+                    <div class="feature-item">Dedicated infrastructure</div>
+                    <div class="feature-item">24/7 premium support</div>
+                </div>
+
+                <div style="text-align: center; padding: 40px; color: #6b7280;">
+                    <div style="font-size: 3rem; margin-bottom: 10px;">🏢</div>
+                    <div>Tailored solutions for your organization's specific needs</div>
+                </div>
+
+                <button class="cta-button secondary">Contact Sales</button>
+            </div>
+        </div>
+
+        <!-- Features Comparison Table -->
+        <div class="features-comparison">
+            <h2 class="comparison-title">Detailed Feature Comparison</h2>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Feature</th>
+                        <th>Starter</th>
+                        <th>Professional</th>
+                        <th>Enterprise</th>
+                        <th>Custom Enterprise</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Companies in Watchlist</td>
+                        <td>Up to 5</td>
+                        <td>Up to 25</td>
+                        <td>Up to 100</td>
+                        <td>Unlimited</td>
+                    </tr>
+                    <tr>
+                        <td>AI Insight Categories</td>
+                        <td>3 (customizable)</td>
+                        <td>8 (customizable)</td>
+                        <td>All 17</td>
+                        <td>All 17 + Custom</td>
+                    </tr>
+                    <tr>
+                        <td>Newsletter Delivery</td>
+                        <td>Weekly</td>
+                        <td>Daily</td>
+                        <td>Real-time</td>
+                        <td>Real-time</td>
+                    </tr>
+                    <tr>
+                        <td>Correlation Analysis</td>
+                        <td><span class="x-mark">✗</span></td>
+                        <td><span class="check-mark">✓</span></td>
+                        <td><span class="check-mark">✓</span></td>
+                        <td><span class="check-mark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>Predictive Indicators</td>
+                        <td><span class="x-mark">✗</span></td>
+                        <td><span class="x-mark">✗</span></td>
+                        <td><span class="check-mark">✓</span></td>
+                        <td><span class="check-mark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>API Access</td>
+                        <td><span class="x-mark">✗</span></td>
+                        <td><span class="x-mark">✗</span></td>
+                        <td>1,000 calls/month</td>
+                        <td>Unlimited</td>
+                    </tr>
+                    <tr>
+                        <td>Team Collaboration</td>
+                        <td><span class="x-mark">✗</span></td>
+                        <td><span class="x-mark">✗</span></td>
+                        <td>Up to 10 users</td>
+                        <td>Unlimited</td>
+                    </tr>
+                    <tr>
+                        <td>Custom Branding</td>
+                        <td><span class="x-mark">✗</span></td>
+                        <td><span class="x-mark">✗</span></td>
+                        <td><span class="check-mark">✓</span></td>
+                        <td><span class="check-mark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>White-label Solution</td>
+                        <td><span class="x-mark">✗</span></td>
+                        <td><span class="x-mark">✗</span></td>
+                        <td><span class="x-mark">✗</span></td>
+                        <td><span class="check-mark">✓</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        // Update company counts dynamically
+        document.getElementById('starter-companies').addEventListener('input', function() {
+            document.getElementById('starter-count').textContent = this.value;
+        });
+
+        document.getElementById('professional-companies').addEventListener('input', function() {
+            document.getElementById('professional-count').textContent = this.value;
+        });
+
+        document.getElementById('enterprise-companies').addEventListener('input', function() {
+            document.getElementById('enterprise-count').textContent = this.value;
+        });
+
+        // Handle insight selection limits
+        function handleInsightSelection(planType, maxInsights) {
+            const checkboxes = document.querySelectorAll(`#${planType}-insights .insight-checkbox:not([disabled])`);
+            
+            checkboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    const checkedCount = document.querySelectorAll(`#${planType}-insights .insight-checkbox:checked`).length;
+                    
+                    if (checkedCount >= maxInsights) {
+                        checkboxes.forEach(cb => {
+                            if (!cb.checked) cb.disabled = true;
+                        });
+                    } else {
+                        checkboxes.forEach(cb => {
+                            cb.disabled = false;
+                        });
+                    }
+                });
+            });
+        }
+
+        // Initialize insight selection handlers
+        handleInsightSelection('starter', 3);
+        handleInsightSelection('professional', 8);
+
+        // Handle CTA button clicks
+        document.querySelectorAll('.cta-button').forEach(button => {
+            button.addEventListener('click', function() {
+                if (this.textContent === 'Contact Sales') {
+                    alert('Thank you for your interest! Our sales team will contact you within 24 hours.');
+                } else {
+                    alert('Redirecting to checkout... (Demo mode)');
+                }
+            });
+        });
+    </script>
+<script src="/enhanced-mobile-menu.js"></script>
+</body>
+</html>
+

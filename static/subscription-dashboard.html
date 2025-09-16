@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="/alphasec-styles.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlphaSec Newsletter - AI-Powered SEC Filing Intelligence</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f8fafc;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            color: white;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .subscription-status {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f0f9ff;
+            border: 1px solid #0ea5e9;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        .status-active {
+            background: #f0fdf4;
+            border-color: #10b981;
+        }
+
+        .status-badge {
+            background: #0ea5e9;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .status-badge.active {
+            background: #10b981;
+        }
+
+        .plan-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .plan-detail {
+            text-align: center;
+            padding: 15px;
+            background: #f9fafb;
+            border-radius: 8px;
+        }
+
+        .plan-detail-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #4f46e5;
+        }
+
+        .plan-detail-label {
+            font-size: 0.8rem;
+            color: #6b7280;
+            text-transform: uppercase;
+            margin-top: 5px;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin: 15px 0;
+        }
+
+        .feature-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #f3f4f6;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+
+        .feature-enabled {
+            color: #10b981;
+            font-weight: 600;
+        }
+
+        .feature-disabled {
+            color: #ef4444;
+        }
+
+        .watchlist-section {
+            margin-bottom: 30px;
+        }
+
+        .company-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .company-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            transition: all 0.2s ease;
+        }
+
+        .company-card:hover {
+            border-color: #4f46e5;
+            transform: translateY(-2px);
+        }
+
+        .company-ticker {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #4f46e5;
+        }
+
+        .company-name {
+            font-size: 0.9rem;
+            color: #6b7280;
+            margin-top: 5px;
+        }
+
+        .insights-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .insight-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 15px;
+            transition: all 0.2s ease;
+        }
+
+        .insight-card:hover {
+            border-color: #4f46e5;
+        }
+
+        .insight-card.enabled {
+            border-color: #10b981;
+            background: #f0fdf4;
+        }
+
+        .insight-title {
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 8px;
+        }
+
+        .insight-description {
+            font-size: 0.85rem;
+            color: #6b7280;
+            line-height: 1.4;
+        }
+
+        .insight-toggle {
+            margin-top: 10px;
+        }
+
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 24px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: #4f46e5;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: #4f46e5;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #4338ca;
+        }
+
+        .btn-secondary {
+            background: #6b7280;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #4b5563;
+        }
+
+        .btn-danger {
+            background: #ef4444;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .billing-history {
+            margin-top: 30px;
+        }
+
+        .billing-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .billing-table th,
+        .billing-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .billing-table th {
+            background: #f9fafb;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .billing-table tr:hover {
+            background: #f9fafb;
+        }
+
+        .status-paid {
+            color: #10b981;
+            font-weight: 600;
+        }
+
+        .status-pending {
+            color: #f59e0b;
+            font-weight: 600;
+        }
+
+        .newsletter-preview {
+            margin-top: 30px;
+        }
+
+        .preview-frame {
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            height: 400px;
+            width: 100%;
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <div class="logo">📊 AlphaSec Newsletter</div>
+            <div class="user-info">
+                <span id="user-name">John Doe</span>
+                <a href="/logout" style="color: white; text-decoration: none;">Logout</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="dashboard-grid">
+            <!-- Subscription Overview -->
+            <div class="card">
+                <div class="card-title">
+                    💼 Subscription Overview
+                </div>
+                
+                <div class="subscription-status status-active" id="subscription-status">
+                    <div>
+                        <div style="font-weight: 600;">Professional Plan</div>
+                        <div style="font-size: 0.9rem; color: #6b7280;">Active until Dec 15, 2025</div>
+                    </div>
+                    <div class="status-badge active">Active</div>
+                </div>
+
+                <div class="plan-details">
+                    <div class="plan-detail">
+                        <div class="plan-detail-value" id="monthly-price">$79</div>
+                        <div class="plan-detail-label">Monthly</div>
+                    </div>
+                    <div class="plan-detail">
+                        <div class="plan-detail-value" id="company-count">25</div>
+                        <div class="plan-detail-label">Companies</div>
+                    </div>
+                    <div class="plan-detail">
+                        <div class="plan-detail-value" id="insight-count">8</div>
+                        <div class="plan-detail-label">AI Insights</div>
+                    </div>
+                    <div class="plan-detail">
+                        <div class="plan-detail-value">Daily</div>
+                        <div class="plan-detail-label">Delivery</div>
+                    </div>
+                </div>
+
+                <ul class="feature-list">
+                    <li>
+                        <span>Advanced SEC Filing Alerts</span>
+                        <span class="feature-enabled">✓</span>
+                    </li>
+                    <li>
+                        <span>Correlation Analysis</span>
+                        <span class="feature-enabled">✓</span>
+                    </li>
+                    <li>
+                        <span>Export Capabilities</span>
+                        <span class="feature-enabled">✓</span>
+                    </li>
+                    <li>
+                        <span>Phone Support</span>
+                        <span class="feature-enabled">✓</span>
+                    </li>
+                    <li>
+                        <span>API Access</span>
+                        <span class="feature-disabled">✗</span>
+                    </li>
+                    <li>
+                        <span>Team Collaboration</span>
+                        <span class="feature-disabled">✗</span>
+                    </li>
+                </ul>
+
+                <div class="action-buttons">
+                    <a href="/subscription-plans.html" class="btn btn-primary">Upgrade Plan</a>
+                    <button class="btn btn-secondary" onclick="manageBilling()">Manage Billing</button>
+                    <button class="btn btn-danger" onclick="cancelSubscription()">Cancel</button>
+                </div>
+            </div>
+
+            <!-- Watchlist Management -->
+            <div class="card">
+                <div class="card-title">
+                    📈 Watchlist Management
+                </div>
+                
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <span>Companies in your watchlist (15/25)</span>
+                    <button class="btn btn-primary" onclick="addCompany()">Add Company</button>
+                </div>
+
+                <div class="company-grid" id="watchlist-companies">
+                    <div class="company-card">
+                        <div class="company-ticker">AAPL</div>
+                        <div class="company-name">Apple Inc.</div>
+                    </div>
+                    <div class="company-card">
+                        <div class="company-ticker">MSFT</div>
+                        <div class="company-name">Microsoft Corporation</div>
+                    </div>
+                    <div class="company-card">
+                        <div class="company-ticker">TSLA</div>
+                        <div class="company-name">Tesla Inc.</div>
+                    </div>
+                    <div class="company-card">
+                        <div class="company-ticker">GOOGL</div>
+                        <div class="company-name">Alphabet Inc.</div>
+                    </div>
+                    <div class="company-card">
+                        <div class="company-ticker">AMZN</div>
+                        <div class="company-name">Amazon.com Inc.</div>
+                    </div>
+                    <div class="company-card">
+                        <div class="company-ticker">NFLX</div>
+                        <div class="company-name">Netflix Inc.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI Insights Selection -->
+        <div class="card">
+            <div class="card-title">
+                🤖 AI Insights Configuration
+            </div>
+            <p style="color: #6b7280; margin-bottom: 20px;">
+                Select up to 8 AI insight categories for your personalized newsletter. 
+                Core financial metrics are always included.
+            </p>
+
+            <div class="insights-grid" id="insights-selection">
+                <div class="insight-card enabled">
+                    <div class="insight-title">Financial Performance Analysis</div>
+                    <div class="insight-description">Revenue, profitability, and cash flow analysis</div>
+                    <div class="insight-toggle">
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked disabled>
+                            <span class="slider"></span>
+                        </label>
+                        <span style="margin-left: 10px; font-size: 0.8rem; color: #6b7280;">Always included</span>
+                    </div>
+                </div>
+
+                <div class="insight-card enabled">
+                    <div class="insight-title">Risk Factor Assessment</div>
+                    <div class="insight-description">Comprehensive risk evaluation across multiple dimensions</div>
+                    <div class="insight-toggle">
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked disabled>
+                            <span class="slider"></span>
+                        </label>
+                        <span style="margin-left: 10px; font-size: 0.8rem; color: #6b7280;">Always included</span>
+                    </div>
+                </div>
+
+                <div class="insight-card enabled">
+                    <div class="insight-title">Management Discussion Analysis</div>
+                    <div class="insight-description">NLP analysis of management commentary</div>
+                    <div class="insight-toggle">
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked onchange="toggleInsight(this, 'management_discussion')">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="insight-card enabled">
+                    <div class="insight-title">Competitive Position Evaluation</div>
+                    <div class="insight-description">Market positioning and competitive advantages</div>
+                    <div class="insight-toggle">
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked onchange="toggleInsight(this, 'competitive_position')">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="insight-card enabled">
+                    <div class="insight-title">ESG Analysis</div>
+                    <div class="insight-description">Environmental, social, governance quality metrics</div>
+                    <div class="insight-toggle">
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked onchange="toggleInsight(this, 'esg_analysis')">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="insight-card enabled">
+                    <div class="insight-title">Market Sentiment Analysis</div>
+                    <div class="insight-description">Investor sentiment and analyst coverage</div>
+                    <div class="insight-toggle">
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked onchange="toggleInsight(this, 'market_sentiment')">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="insight-card enabled">
+                    <div class="insight-title">Growth Opportunity Identification</div>
+                    <div class="insight-description">Market expansion and innovation opportunities</div>
+                    <div class="insight-toggle">
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked onchange="toggleInsight(this, 'growth_opportunities')">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="insight-card enabled">
+                    <div class="insight-title">Operational Efficiency Analysis</div>
+                    <div class="insight-description">Cost management and supply chain efficiency</div>
+                    <div class="insight-toggle">
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked onchange="toggleInsight(this, 'operational_efficiency')">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="insight-card">
+                    <div class="insight-title">Regulatory Compliance Assessment</div>
+                    <div class="insight-description">Compliance history and regulatory impact</div>
+                    <div class="insight-toggle">
+                        <label class="toggle-switch">
+                            <input type="checkbox" onchange="toggleInsight(this, 'regulatory_compliance')">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="insight-card">
+                    <div class="insight-title">Strategic Initiative Evaluation</div>
+                    <div class="insight-description">Capital allocation and R&D investments</div>
+                    <div class="insight-toggle">
+                        <label class="toggle-switch">
+                            <input type="checkbox" onchange="toggleInsight(this, 'strategic_initiatives')">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="insight-card">
+                    <div class="insight-title">Insider Trading Activity Analysis</div>
+                    <div class="insight-description">Executive transactions and sentiment indicators</div>
+                    <div class="insight-toggle">
+                        <label class="toggle-switch">
+                            <input type="checkbox" onchange="toggleInsight(this, 'insider_trading')">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="insight-card">
+                    <div class="insight-title">Earnings Quality Assessment</div>
+                    <div class="insight-description">Revenue recognition and accounting quality</div>
+                    <div class="insight-toggle">
+                        <label class="toggle-switch">
+                            <input type="checkbox" onchange="toggleInsight(this, 'earnings_quality')">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="btn btn-primary" onclick="saveInsightPreferences()">Save Preferences</button>
+            </div>
+        </div>
+
+        <!-- Newsletter Preview -->
+        <div class="card newsletter-preview">
+            <div class="card-title">
+                📧 Newsletter Preview
+            </div>
+            <p style="color: #6b7280; margin-bottom: 20px;">
+                Preview your personalized newsletter based on current settings.
+            </p>
+            <div style="text-align: center; margin-bottom: 20px;">
+                <button class="btn btn-primary" onclick="generatePreview()">Generate Preview</button>
+                <button class="btn btn-secondary" onclick="sendTestNewsletter()">Send Test Email</button>
+            </div>
+            <iframe class="preview-frame" id="newsletter-preview-frame" src="/newsletter-preview"></iframe>
+        </div>
+
+        <!-- Billing History -->
+        <div class="card billing-history">
+            <div class="card-title">
+                💳 Billing History
+            </div>
+            <table class="billing-table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Description</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                        <th>Invoice</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Nov 15, 2025</td>
+                        <td>Professional Plan - Monthly Subscription</td>
+                        <td>$79.00</td>
+                        <td><span class="status-paid">Paid</span></td>
+                        <td><a href="#" style="color: #4f46e5;">Download</a></td>
+                    </tr>
+                    <tr>
+                        <td>Oct 15, 2025</td>
+                        <td>Professional Plan - Monthly Subscription</td>
+                        <td>$79.00</td>
+                        <td><span class="status-paid">Paid</span></td>
+                        <td><a href="#" style="color: #4f46e5;">Download</a></td>
+                    </tr>
+                    <tr>
+                        <td>Sep 15, 2025</td>
+                        <td>Professional Plan - Monthly Subscription</td>
+                        <td>$79.00</td>
+                        <td><span class="status-paid">Paid</span></td>
+                        <td><a href="#" style="color: #4f46e5;">Download</a></td>
+                    </tr>
+                    <tr>
+                        <td>Dec 15, 2025</td>
+                        <td>Professional Plan - Monthly Subscription</td>
+                        <td>$79.00</td>
+                        <td><span class="status-pending">Pending</span></td>
+                        <td>-</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        let selectedInsights = [
+            'financial_performance', 'risk_assessment', 'management_discussion',
+            'competitive_position', 'esg_analysis', 'market_sentiment',
+            'growth_opportunities', 'operational_efficiency'
+        ];
+
+        function toggleInsight(checkbox, insightType) {
+            const card = checkbox.closest('.insight-card');
+            
+            if (checkbox.checked) {
+                if (selectedInsights.length >= 8) {
+                    checkbox.checked = false;
+                    alert('You can select up to 8 AI insights with your current plan.');
+                    return;
+                }
+                selectedInsights.push(insightType);
+                card.classList.add('enabled');
+            } else {
+                selectedInsights = selectedInsights.filter(insight => insight !== insightType);
+                card.classList.remove('enabled');
+            }
+            
+            updateInsightCount();
+        }
+
+        function updateInsightCount() {
+            document.getElementById('insight-count').textContent = selectedInsights.length;
+        }
+
+        function saveInsightPreferences() {
+            // Mock API call
+            console.log('Saving insight preferences:', selectedInsights);
+            alert('Preferences saved successfully!');
+        }
+
+        function addCompany() {
+            const ticker = prompt('Enter company ticker symbol:');
+            if (ticker) {
+                // Mock API call to add company
+                console.log('Adding company:', ticker);
+                alert(`Added ${ticker} to your watchlist!`);
+            }
+        }
+
+        function generatePreview() {
+            // Refresh the preview iframe
+            document.getElementById('newsletter-preview-frame').src = '/newsletter-preview?' + Date.now();
+        }
+
+        function sendTestNewsletter() {
+            // Mock API call
+            alert('Test newsletter sent to your email address!');
+        }
+
+        function manageBilling() {
+            alert('Redirecting to billing management...');
+        }
+
+        function cancelSubscription() {
+            if (confirm('Are you sure you want to cancel your subscription? You will lose access to all premium features.')) {
+                alert('Subscription cancelled. You will continue to have access until your current billing period ends.');
+            }
+        }
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            updateInsightCount();
+        });
+    </script>
+<script src="/enhanced-mobile-menu.js"></script>
+</body>
+</html>
+
