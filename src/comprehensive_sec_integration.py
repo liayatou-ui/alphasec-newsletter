@@ -111,14 +111,17 @@ class ComprehensiveSECClient:
         results = []
         query_lower = query.lower()
         
-        for cik, company_data in companies.items():
+        # The company tickers JSON has numeric keys, not CIK keys
+        for key, company_data in companies.items():
             if isinstance(company_data, dict):
                 ticker = company_data.get('ticker', '').lower()
                 title = company_data.get('title', '').lower()
                 
                 if query_lower in ticker or query_lower in title:
+                    # Use cik_str from the data, not the key
+                    cik_num = company_data.get('cik_str', 0)
                     results.append({
-                        'cik': f"{int(cik):010d}",  # Format with leading zeros
+                        'cik': f"{cik_num:010d}",  # Format with leading zeros
                         'ticker': company_data.get('ticker', ''),
                         'title': company_data.get('title', ''),
                         'exchange': company_data.get('exchange', 'N/A')

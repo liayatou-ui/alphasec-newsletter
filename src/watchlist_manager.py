@@ -341,6 +341,113 @@ def view_watchlist():
     except Exception as e:
         return jsonify({'error': f'Failed to get watchlist: {str(e)}'}), 500
 
+@watchlist_bp.route('/api/watchlist/status', methods=['POST'])
+def update_watchlist_status():
+    """
+    Update the status of a stock in the watchlist (Active/Paused)
+    """
+    try:
+        data = request.get_json()
+        user_email = data.get('user_email', 'demo@alphasec.com')
+        ticker = data.get('ticker', '').upper()
+        status = data.get('status', 'active').lower()  # active or paused
+        
+        if user_email not in user_watchlists:
+            return jsonify({'error': 'No watchlist found for user'}), 404
+        
+        # Find and update the stock's status
+        watchlist = user_watchlists[user_email]
+        stock_entry = next((item for item in watchlist if item['ticker'] == ticker), None)
+        
+        if not stock_entry:
+            return jsonify({'error': f'{ticker} not found in watchlist'}), 404
+        
+        # Update status
+        stock_entry['active'] = (status == 'active')
+        stock_entry['status_updated'] = datetime.now().isoformat()
+        
+        return jsonify({
+            'success': True,
+            'message': f'{ticker} status updated to {status}',
+            'ticker': ticker,
+            'new_status': status,
+            'active': stock_entry['active']
+        })
+        
+    except Exception as e:
+        return jsonify({'error': f'Failed to update status: {str(e)}'}), 500
+
+@watchlist_bp.route('/api/watchlist/remove', methods=['POST'])
+def remove_from_watchlist():
+    """
+    Remove a stock from the watchlist
+    """
+    try:
+        data = request.get_json()
+        user_email = data.get('user_email', 'demo@alphasec.com')
+        ticker = data.get('ticker', '').upper()
+        
+        if user_email not in user_watchlists:
+            return jsonify({'error': 'No watchlist found for user'}), 404
+        
+        # Find and remove the stock
+        watchlist = user_watchlists[user_email]
+        original_length = len(watchlist)
+        user_watchlists[user_email] = [item for item in watchlist if item['ticker'] != ticker]
+        
+        if len(user_watchlists[user_email]) == original_length:
+            return jsonify({'error': f'{ticker} not found in watchlist'}), 404
+        
+        return jsonify({
+            'success': True,
+            'message': f'{ticker} removed from watchlist',
+            'ticker': ticker,
+            'remaining_count': len(user_watchlists[user_email])
+        })
+        
+    except Exception as e:
+        return jsonify({'error': f'Failed to remove from watchlist: {str(e)}'}), 500
+
+@watchlist_bp.route('/api/watchlist/manage')
+def manage_watchlist():
+    """
+    Get watchlist management interface data
+    """
+    try:
+        user_email = request.args.get('user_email', 'demo@alphasec.com')
+        
+        # Get current watchlist
+        watchlist_response = view_watchlist()
+        watchlist_data = watchlist_response.get_json()
+        
+        # Get available sectors/industries
+        sectors = {
+            'Technology': ['AAPL', 'MSFT', 'GOOGL', 'META', 'NVDA'],
+            'Automotive': ['TSLA', 'F', 'GM'],
+            'Financial': ['JPM', 'BAC', 'WFC'],
+            'Healthcare': ['JNJ', 'PFE', 'UNH'],
+            'Consumer': ['AMZN', 'WMT', 'HD']
+        }
+        
+        # Get trending companies
+        trending = [
+            {'ticker': 'NVDA', 'company': 'NVIDIA Corporation', 'trend': '+15.2%'},
+            {'ticker': 'TSLA', 'company': 'Tesla Inc.', 'trend': '+8.7%'},
+            {'ticker': 'META', 'company': 'Meta Platforms Inc.', 'trend': '+12.1%'}
+        ]
+        
+        return jsonify({
+            'success': True,
+            'current_watchlist': watchlist_data.get('watchlist', []),
+            'sectors': sectors,
+            'trending_companies': trending,
+            'max_watchlist_size': 50,
+            'current_size': len(watchlist_data.get('watchlist', []))
+        })
+        
+    except Exception as e:
+        return jsonify({'error': f'Failed to get management data: {str(e)}'}), 500
+
 # Demo data initialization
 def initialize_demo_data():
     """Initialize demo watchlist data"""
@@ -352,6 +459,7 @@ def initialize_demo_data():
                 'company_name': 'Apple Inc.',
                 'cik': '0000320193',
                 'exchange': 'NASDAQ',
+                'sector': 'Technology',
                 'added_date': datetime.now().isoformat(),
                 'active': True,
                 'filing_preferences': {
@@ -365,10 +473,11 @@ def initialize_demo_data():
                 }
             },
             {
-                'ticker': 'MSFT',
-                'company_name': 'Microsoft Corporation',
-                'cik': '0000789019',
+                'ticker': 'TSLA',
+                'company_name': 'Tesla Inc.',
+                'cik': '0001318605',
                 'exchange': 'NASDAQ',
+                'sector': 'Automotive',
                 'added_date': datetime.now().isoformat(),
                 'active': True,
                 'filing_preferences': {
@@ -377,6 +486,42 @@ def initialize_demo_data():
                     'beneficial_ownership': False,
                     'insider_trading': True,
                     'proxy_materials': False,
+                    'investment_companies': False,
+                    'other_forms': False
+                }
+            },
+            {
+                'ticker': 'MSFT',
+                'company_name': 'Microsoft Corp.',
+                'cik': '0000789019',
+                'exchange': 'NASDAQ',
+                'sector': 'Technology',
+                'added_date': datetime.now().isoformat(),
+                'active': True,
+                'filing_preferences': {
+                    'periodic_reports': True,
+                    'registration_statements': False,
+                    'beneficial_ownership': False,
+                    'insider_trading': True,
+                    'proxy_materials': False,
+                    'investment_companies': False,
+                    'other_forms': False
+                }
+            },
+            {
+                'ticker': 'GOOGL',
+                'company_name': 'Alphabet Inc.',
+                'cik': '0001652044',
+                'exchange': 'NASDAQ',
+                'sector': 'Technology',
+                'added_date': datetime.now().isoformat(),
+                'active': False,  # Paused
+                'filing_preferences': {
+                    'periodic_reports': True,
+                    'registration_statements': False,
+                    'beneficial_ownership': True,
+                    'insider_trading': True,
+                    'proxy_materials': True,
                     'investment_companies': False,
                     'other_forms': False
                 }

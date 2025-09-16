@@ -2,7 +2,7 @@ User-agent: *
 Allow: /
 
 # Sitemap
-Sitemap: https://nghki1cjpk8k.manus.space/sitemap.xml
+Sitemap: https://5000-ijggwc1cw74j1w9u1m0er-01bb0315.manus.computer/sitemap.xml
 
 # Disallow admin areas
 Disallow: /api/

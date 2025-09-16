@@ -524,6 +524,38 @@
         @media (max-width: 768px) {
             .nav-links {
                 display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: rgba(10, 14, 26, 0.98);
+                flex-direction: column;
+                padding: 20px;
+                border-top: 1px solid rgba(212, 175, 55, 0.2);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-links li {
+                margin: 10px 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+                background: none;
+                border: none;
+                color: #ffffff;
+                font-size: 1.5rem;
+                cursor: pointer;
+                padding: 5px;
+            }
+            
+            .nav div[style*="display: flex"] {
+                flex-direction: column;
+                gap: 10px;
+                align-items: stretch;
             }
 
             .hero h1 {
@@ -577,31 +609,29 @@
         <div class="container">
             <nav class="nav">
                 <a href="/" class="logo">AlphaSec</a>
-                <ul class="nav-links">
-                    <li><a href="#features">Intelligence</a></li>
-                    <li><a href="#pricing">Performance</a></li>
-                    <li><a href="/ai-verification.html">AI Verification</a></li>
-                    <li><a href="#contact">Contact</a></li>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="/features.html">Features</a></li>
+                    <li><a href="/unified-dashboard.html" style="color: #00d4ff; font-weight: 600;">Dashboard</a></li>
+                    <li><a href="/help-center.html">Help</a></li>
                 </ul>
-                <a href="#signup" class="nav-cta">Start Free Trial</a>
+                <div style="display: flex; gap: 15px; align-items: center;">
+                    <a href="/login.html" style="color: #e2e8f0; text-decoration: none; font-weight: 500; font-size: 15px; transition: color 0.3s; padding: 8px 16px;">Login</a>
+                    <a href="/signup.html" style="background: linear-gradient(135deg, #d4af37 0%, #f4d03f 100%); color: #0a0e1a; padding: 12px 24px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 14px; transition: transform 0.2s;">Sign Up</a>
+                    <a href="/unified-dashboard.html" style="background: linear-gradient(135deg, #00d4ff 0%, #0099cc 100%); color: #ffffff; padding: 10px 20px; border-radius: 25px; text-decoration: none; font-weight: 600; font-size: 14px; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(0, 212, 255, 0.3);">📊 Dashboard</a>
+                </div>
+                <button class="mobile-menu-btn" id="mobileMenuBtn" style="display: none;">☰</button>
             </nav>
         </div>
-    </header>
-
-    <!-- Hero Section -->
+    </    <!-- Hero Section -->
     <section class="hero">
         <div class="container">
             <div class="hero-content">
-                <div class="hero-badge">🏆 Trusted by 500+ Professional Traders</div>
-                
                 <h1>Generate Alpha from SEC Filings</h1>
-                
                 <p class="hero-subtitle">
                     AI-powered intelligence platform that transforms complex SEC filings into actionable trading insights. 
                     Get the edge you need to outperform the market.
-                </p>
-                
-                <a href="#signup" class="hero-cta">
+                </p>        
+                <a href="/signup.html" class="hero-cta">
                     <span>Start Generating Alpha</span>
                     <span>→</span>
                 </a>
@@ -660,6 +690,84 @@
         </div>
     </section>
 
+    <!-- Live Dashboard Preview -->
+    <section class="dashboard-preview" style="background: linear-gradient(135deg, #0f1419 0%, #1a2332 100%); padding: 80px 0; margin: 60px 0;">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 50px;">
+                <h2 style="font-size: 2.5rem; font-weight: 700; margin-bottom: 20px; background: linear-gradient(135deg, #00d4ff 0%, #0099cc 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Live Trading Dashboard</h2>
+                <p style="font-size: 1.2rem; color: #8892a0; max-width: 600px; margin: 0 auto;">Real-time AI insights, watchlist management, and quick actions - all in one professional interface</p>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-bottom: 40px;">
+                <div style="background: rgba(42, 52, 65, 0.6); border: 1px solid #2a3441; border-radius: 12px; padding: 25px; backdrop-filter: blur(10px);">
+                    <h3 style="color: #00d4ff; margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">🤖 Live AI Insights</h3>
+                    <div style="background: rgba(26, 35, 50, 0.8); border: 1px solid #3a4a5c; border-radius: 8px; padding: 15px; margin-bottom: 10px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                            <span style="color: #00d4ff; font-weight: 700;">AAPL</span>
+                            <span style="background: rgba(0, 255, 136, 0.2); color: #00ff88; padding: 4px 8px; border-radius: 4px; font-size: 0.8rem;">92% Confidence</span>
+                        </div>
+                        <p style="color: #e1e8ed; font-size: 0.9rem; margin-bottom: 8px;">Strong Q4 revenue growth momentum detected in latest 10-Q filing.</p>
+                        <div style="display: flex; justify-content: space-between; font-size: 0.8rem; color: #8892a0;">
+                            <span>Financial Performance</span>
+                            <span>2 minutes ago</span>
+                        </div>
+                    </div>
+                    <p style="color: #8892a0; font-size: 0.9rem;">Updates every 30 seconds with new insights</p>
+                </div>
+                
+                <div style="background: rgba(42, 52, 65, 0.6); border: 1px solid #2a3441; border-radius: 12px; padding: 25px; backdrop-filter: blur(10px);">
+                    <h3 style="color: #00d4ff; margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">📊 Your Watchlist</h3>
+                    <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(26, 35, 50, 0.8); border: 1px solid #3a4a5c; border-radius: 8px; padding: 15px; margin-bottom: 10px;">
+                        <div>
+                            <h4 style="color: #00d4ff; margin-bottom: 5px;">TSLA</h4>
+                            <p style="color: #8892a0; font-size: 0.9rem;">Tesla Inc. • Automotive</p>
+                        </div>
+                        <span style="background: rgba(0, 255, 136, 0.2); color: #00ff88; padding: 4px 12px; border-radius: 20px; font-size: 0.8rem;">Active</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(26, 35, 50, 0.8); border: 1px solid #3a4a5c; border-radius: 8px; padding: 15px; margin-bottom: 10px;">
+                        <div>
+                            <h4 style="color: #00d4ff; margin-bottom: 5px;">GOOGL</h4>
+                            <p style="color: #8892a0; font-size: 0.9rem;">Alphabet Inc. • Technology</p>
+                        </div>
+                        <span style="background: rgba(255, 193, 7, 0.2); color: #ffc107; padding: 4px 12px; border-radius: 20px; font-size: 0.8rem;">Paused</span>
+                    </div>
+                    <p style="color: #8892a0; font-size: 0.9rem;">Manage status and filing preferences</p>
+                </div>
+                
+                <div style="background: rgba(42, 52, 65, 0.6); border: 1px solid #2a3441; border-radius: 12px; padding: 25px; backdrop-filter: blur(10px);">
+                    <h3 style="color: #00d4ff; margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">⚡ Quick Actions</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                        <div style="background: rgba(26, 35, 50, 0.8); border: 1px solid #3a4a5c; border-radius: 8px; padding: 12px; text-align: center;">
+                            <div style="font-size: 1.5rem; margin-bottom: 5px;">🔍</div>
+                            <p style="color: #e1e8ed; font-size: 0.8rem; font-weight: 600;">Analyze Company</p>
+                        </div>
+                        <div style="background: rgba(26, 35, 50, 0.8); border: 1px solid #3a4a5c; border-radius: 8px; padding: 12px; text-align: center;">
+                            <div style="font-size: 1.5rem; margin-bottom: 5px;">🚨</div>
+                            <p style="color: #e1e8ed; font-size: 0.8rem; font-weight: 600;">View Alerts</p>
+                        </div>
+                        <div style="background: rgba(26, 35, 50, 0.8); border: 1px solid #3a4a5c; border-radius: 8px; padding: 12px; text-align: center;">
+                            <div style="font-size: 1.5rem; margin-bottom: 5px;">📊</div>
+                            <p style="color: #e1e8ed; font-size: 0.8rem; font-weight: 600;">Export Data</p>
+                        </div>
+                        <div style="background: rgba(26, 35, 50, 0.8); border: 1px solid #3a4a5c; border-radius: 8px; padding: 12px; text-align: center;">
+                            <div style="font-size: 1.5rem; margin-bottom: 5px;">⚙️</div>
+                            <p style="color: #e1e8ed; font-size: 0.8rem; font-weight: 600;">Settings</p>
+                        </div>
+                    </div>
+                    <p style="color: #8892a0; font-size: 0.9rem; margin-top: 10px;">Instant access to all tools</p>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-bottom: 30px;">
+                <a href="/unified-dashboard.html" style="background: linear-gradient(135deg, #00d4ff 0%, #d4af37 100%); color: #ffffff; padding: 18px 40px; border-radius: 25px; text-decoration: none; font-weight: 600; font-size: 1.2rem; transition: all 0.3s ease; box-shadow: 0 8px 25px rgba(0, 212, 255, 0.3); display: inline-flex; align-items: center; gap: 12px;">
+                    🚀 Access Unified Dashboard
+                    <span style="font-size: 1rem;">→</span>
+                </a>
+                <p style="color: #8892a0; margin-top: 15px; font-size: 0.9rem;">Complete real-time insights with professional management tools</p>
+            </div>
+        </div>
+    </section>
+
     <!-- Value Propositions -->
     <section class="value-props" id="features">
         <div class="container">
@@ -686,60 +794,6 @@
                     <h3>Quantitative Edge</h3>
                     <p>17 proprietary AI metrics with correlation analysis, providing quantitative backing for every trading decision.</p>
                 </div>
-                
-                <div class="prop-card">
-                    <div class="prop-icon">🔒</div>
-                    <h3>Institutional Grade</h3>
-                    <p>Bank-level security and compliance. Trusted by hedge funds, family offices, and professional trading firms.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Social Proof -->
-    <section class="social-proof">
-        <div class="container">
-            <h2>Trusted by Professional Traders</h2>
-            
-            <div class="testimonials">
-                <div class="testimonial">
-                    <p class="testimonial-text">
-                        "AlphaSec's AI caught the NVDA earnings beat 3 days before announcement. Generated 23% alpha on that single trade."
-                    </p>
-                    <div class="testimonial-author">
-                        <div class="author-avatar">MR</div>
-                        <div class="author-info">
-                            <h4>Michael Rodriguez</h4>
-                            <p>Senior Portfolio Manager, Citadel</p>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="testimonial">
-                    <p class="testimonial-text">
-                        "The risk assessment accuracy is phenomenal. Helped us avoid the SVB collapse by flagging regulatory concerns 2 weeks early."
-                    </p>
-                    <div class="testimonial-author">
-                        <div class="author-avatar">SC</div>
-                        <div class="author-info">
-                            <h4>Sarah Chen</h4>
-                            <p>Chief Risk Officer, Renaissance Technologies</p>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="testimonial">
-                    <p class="testimonial-text">
-                        "Cut my research time by 80% while improving trade accuracy. This is the future of quantitative analysis."
-                    </p>
-                    <div class="testimonial-author">
-                        <div class="author-avatar">DK</div>
-                        <div class="author-info">
-                            <h4>David Kim</h4>
-                            <p>Quantitative Analyst, Two Sigma</p>
-                        </div>
-                    </div>
-                </div>
             </div>
         </div>
     </section>
@@ -748,7 +802,7 @@
     <section class="email-signup" id="signup">
         <div class="container">
             <h2>Start Generating Alpha Today</h2>
-            <p>Join 500+ professional traders already using AlphaSec to outperform the market</p>
+            <p>Join professional traders using AlphaSec to outperform the market</p>
             
             <form class="signup-form" id="signupForm">
                 <input 
@@ -780,30 +834,33 @@
             <div class="footer-content">
                 <div class="footer-section">
                     <h3>Platform</h3>
-                    <a href="/dashboard-demo.html">Live Dashboard</a>
-                    <a href="/ai-verification.html">AI Verification</a>
+                    <a href="/dashboard-live.html">Live Dashboard</a>
                     <a href="/api/health">System Status</a>
                 </div>
                 
                 <div class="footer-section">
-                    <h3>Intelligence</h3>
-                    <a href="#">SEC Filing Analysis</a>
-                    <a href="#">Risk Assessment</a>
-                    <a href="#">Alpha Generation</a>
+                    <h3>Features</h3>
+                    <a href="/features.html">All Features</a>
                 </div>
                 
                 <div class="footer-section">
                     <h3>Support</h3>
-                    <a href="#">Documentation</a>
-                    <a href="#">API Reference</a>
-                    <a href="#">Contact Support</a>
+                    <a href="/help-center.html">Help Center</a>
+                    <a href="/user-guide.html">User Guide</a>
+                    <a href="/help-center.html#contact">Contact Support</a>
                 </div>
                 
                 <div class="footer-section">
-                    <h3>Company</h3>
-                    <a href="#">Privacy Policy</a>
-                    <a href="#">Terms of Service</a>
-                    <a href="#">Security</a>
+                    <h3>Account</h3>
+                    <a href="/login.html">Login</a>
+                    <a href="/signup.html">Sign Up</a>
+                    <a href="/my-account.html">My Account</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Legal</h3>
+                    <a href="/privacy-policy.html">Privacy Policy</a>
+                    <a href="/terms-of-service.html">Terms of Service</a>
                 </div>
             </div>
             
@@ -866,6 +923,12 @@
                     });
                 }
             });
+        });
+
+        // Mobile menu functionality
+        document.getElementById('mobileMenuBtn')?.addEventListener('click', function() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
         });
 
         // Header background on scroll
